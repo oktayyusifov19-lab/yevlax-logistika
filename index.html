@@ -4,14 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</title>
-  
-  <link rel="canonical" href="https://yevlax-regionalni-onlayn-elaqelendirici-logistika-pa1f4qoot.vercel.app/">
 
-  <link rel="icon" type="image/jpeg" href="logo_v3.jpeg?v=100">
-  <link rel="shortcut icon" type="image/jpeg" href="logo_v3.jpeg?v=100">
-  <link rel="apple-touch-icon" href="logo_v3.jpeg?v=100">
-  <link rel="apple-touch-icon-precomposed" href="logo_v3.jpeg?v=100">
-  <link rel="manifest" href='data:application/manifest+json,{"name":"YEVLAX LOGİSTİKA VƏ KADR MƏRKƏZİ","short_name":"YEVLAX MƏRKƏZ","start_url":".","display":"standalone","background_color":"#0b1329","theme_color":"#0b1329","icons":[{"src":"logo_v3.jpeg?v=100","sizes":"192x192","type":"image/jpeg","purpose":"any"},{"src":"logo_v3.jpeg?v=100","sizes":"512x512","type":"image/jpeg","purpose":"any"}]}'>
+  <link rel="canonical" href="https://yevlax-logistika.vercel.app/">
+  <link rel="icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=200">
+  <link rel="shortcut icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=200">
+  <link rel="apple-touch-icon" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=200">
+  <link rel="apple-touch-icon-precomposed" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=200">
+  <link rel="manifest" href='data:application/manifest+json,{"name":"YEVLAX LOGİSTİKA VƏ KADR MƏRKƏZİ","short_name":"YEVLAX LOGİSTİKA","start_url":"https://yevlax-logistika.vercel.app/","display":"standalone","background_color":"#0b1329","theme_color":"#0b1329","icons":[{"src":"https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=200","sizes":"192x192","type":"image/jpeg","purpose":"any"},{"src":"https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=200","sizes":"512x512","type":"image/jpeg","purpose":"any"}]}'>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -126,7 +125,6 @@
     .btn-red { background-color: #dc3545; color: white; }
     .btn:hover { opacity: 0.9; }
 
-    /* Redaktə pəncərəsi (Modal) */
     .modal-overlay {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
       z-index: 9999; align-items: center; justify-content: center; padding: 14px;
@@ -161,7 +159,7 @@
 <body>
   <header>
     <div class="header-logo-container">
-      <img src="logo_v3.jpeg?v=100" alt="Yevlax Logistika Loqo" class="header-logo" onerror="this.style.display='none'">
+      <img src="logo_v3.jpeg?v=200" alt="Yevlax Logistika Loqo" class="header-logo" onerror="this.style.display='none'">
     </div>
     <img src="banner.jpg" alt="YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ" class="banner-img">
     <div id="admin-status-btn" class="admin-status" onclick="toggleAdmin()">🔒 Admin Girişi</div>
@@ -193,7 +191,7 @@
         <a href="https://wa.me/994557884406" target="_blank" class="btn-action btn-whatsapp-bg">💬 BİR KLİKLƏ WHATSAPP-LA ƏLAQƏ</a>
         <a href="https://t.me/yevlax_logistika_bot" target="_blank" class="btn-action btn-telegram-bg">✈️ TELEGRAM İLƏ ƏLAQƏ</a>
         <a href="https://drive.google.com/uc?export=download&id=1WdIN2XRhR2jBuNBEQOAcV7lqYC7L0Wdd" download="Yevlax_Logistika.apk" id="apkDownloadBtn" class="btn-action btn-apk-bg" onclick="handleApkDownload(event)">📱 MOBİL TƏTBİQİ YÜKLƏ (APK)</a>
-        
+
         <div class="banner-card">
           <h4 style="margin:0 0 4px 0; font-size:14px;">YÜK, TEXNİKA VƏ KADR MƏRKƏZİ BİR ARADA!</h4>
           <p style="margin:0; color:#f59e0b; font-weight:bold; font-size:12px;">SİZİN İŞİNİZ, BİZİM MƏSULİYYƏTİMİZ!</p>
@@ -289,7 +287,6 @@
     </div>
   </div>
 
-  <!-- Elan Redaktə Pəncərəsi -->
   <div id="editModal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
@@ -511,7 +508,7 @@
           .eq('id', dataPayload.id);
 
         if (error) {
-          alert("Bazadan silinmədi (Silmə icazəsi bağlı ola bilər): " + error.message);
+          alert("Bazadan silinmədi: " + error.message);
           return false;
         }
 
@@ -583,26 +580,26 @@
     function switchTab(tabId, btnElement) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      
+
       const targetTab = document.getElementById(tabId);
       if (targetTab) targetTab.classList.add('active');
 
       if (!btnElement) {
         const navBtns = document.querySelectorAll('.nav-btn');
-        const tabMap = { 
-          'esas': 0, 
-          'yuk-yerlesdir': 1, 
-          'masin-yerlesdir': 2, 
+        const tabMap = {
+          'esas': 0,
+          'yuk-yerlesdir': 1,
+          'masin-yerlesdir': 2,
           'elanlar-yuk': 3,
           'uygunluqlar-yuk': 4,
-          'driver-yerlesdir': 5, 
-          'operator-yerlesdir': 6, 
+          'driver-yerlesdir': 5,
+          'operator-yerlesdir': 6,
           'elanlar-vakansiya': 7
         };
         if (tabMap[tabId] !== undefined) btnElement = navBtns[tabMap[tabId]];
       }
       if (btnElement) btnElement.classList.add('active');
-      
+
       loadAllData();
     }
 
@@ -631,7 +628,7 @@
 
         const editBtn = `<button type="button" class="btn btn-orange" onclick="openEditModal(${item.id})">✏️ Redaktə</button>`;
         const deleteBtn = isAdmin ? `<button type="button" class="btn btn-red" onclick="deleteElan(${item.id})">🗑️ Sil</button>` : '';
-        
+
         let badgeClass = 'badge-blue';
         if (item.type === 'MAŞIN ELANI') badgeClass = 'badge-orange';
         if (item.type === 'SÜRÜCÜ VAKANSİYASI') badgeClass = 'badge-driver';
