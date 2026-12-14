@@ -122,9 +122,33 @@
     }
     .btn-blue { background-color: #007bff; }
     .btn-green { background-color: #25d366; }
-    .btn-orange { background-color: #ffc107; color: #212529; }
+    .btn-orange { background-color: #f59e0b; color: #ffffff; }
     .btn-red { background-color: #dc3545; color: white; }
     .btn:hover { opacity: 0.9; }
+
+    /* Redaktə pəncərəsi (Modal) */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+      z-index: 9999; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #ffffff; color: #1e293b; width: 100%; max-width: 520px;
+      max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .modal-close {
+      background: #e2e8f0; color: #0f172a; border: none; border-radius: 6px;
+      padding: 5px 10px; font-weight: bold; cursor: pointer;
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
     @media (max-width: 768px) {
       header { height: 22vh; }
       nav { padding: 6px; gap: 4px; }
@@ -265,6 +289,65 @@
     </div>
   </div>
 
+  <!-- Elan Redaktə Pəncərəsi -->
+  <div id="editModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">✏️ Elanı Redaktə Et</span>
+        <button type="button" class="modal-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <form id="form-edit-elan">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label>Əlaqədar şəxs (Ad və Soyad):</label>
+          <input type="text" id="edit-person" required>
+        </div>
+        <div class="form-group">
+          <label>Detay / Yük / Model / Peşə:</label>
+          <input type="text" id="edit-title" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Haradan / Rayon:</label>
+            <input type="text" id="edit-from" required>
+          </div>
+          <div class="form-group">
+            <label>Haraya / İstiqamət:</label>
+            <input type="text" id="edit-to" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Çəki / Tutum:</label>
+            <input type="text" id="edit-weight">
+          </div>
+          <div class="form-group">
+            <label>Həcm / Tutum:</label>
+            <input type="text" id="edit-volume">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tarix:</label>
+            <input type="date" id="edit-date">
+          </div>
+          <div class="form-group">
+            <label>Əlaqə Nömrəsi:</label>
+            <input type="text" id="edit-phone" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Əlavə Qeyd:</label>
+          <input type="text" id="edit-note">
+        </div>
+        <div class="modal-actions">
+          <button type="button" style="background:#64748b; color:#fff;" onclick="closeEditModal()">Ləğv et</button>
+          <button type="submit" style="background:#0284c7; color:#fff;">💾 Yadda Saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = 'https://nkqiwluopdwxwlyszmfb.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_Al7O-vzLlwRMbS_ZI1r9EQ__OcLPsGe';
@@ -390,6 +473,37 @@
         localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
         renderAllViews();
         return true;
+      } else if (actionType === 'update') {
+        const dbRecord = {
+          category: dataPayload.type,
+          title: dataPayload.title,
+          route: `${dataPayload.from} ➔ ${dataPayload.to}`,
+          phone: dataPayload.realPhone,
+          notes: JSON.stringify({
+            person: dataPayload.person,
+            from: dataPayload.from,
+            to: dataPayload.to,
+            weight: dataPayload.weight,
+            volume: dataPayload.volume,
+            date: dataPayload.date,
+            time: dataPayload.time,
+            note: dataPayload.note,
+            pin: dataPayload.pin
+          })
+        };
+
+        const { error } = await _supabase
+          .from('elanlar')
+          .update(dbRecord)
+          .eq('id', dataPayload.id);
+
+        if (error) {
+          alert("Bazada yenilənərkən xəta baş verdi: " + error.message);
+          return false;
+        }
+
+        await loadAllData();
+        return true;
       } else if (actionType === 'delete') {
         const { error } = await _supabase
           .from('elanlar')
@@ -406,6 +520,37 @@
         renderAllViews();
         return true;
       }
+    }
+
+    function openEditModal(id) {
+      const item = sampleData.find(x => String(x.id) === String(id));
+      if (!item) return;
+
+      if (!isAdmin && item.pin) {
+        const enteredPin = prompt("Elanı redaktə etmək üçün 4 rəqəmli PİN kodu (və ya Admin şifrəsini) daxil edin:");
+        if (enteredPin === null) return;
+        if (enteredPin !== String(item.pin) && enteredPin !== ADMIN_PASSWORD) {
+          alert("PİN kod və ya şifrə yanlışdır!");
+          return;
+        }
+      }
+
+      document.getElementById('edit-id').value = item.id;
+      document.getElementById('edit-person').value = item.person || '';
+      document.getElementById('edit-title').value = item.title || '';
+      document.getElementById('edit-from').value = item.from || '';
+      document.getElementById('edit-to').value = item.to || '';
+      document.getElementById('edit-weight').value = item.weight || '';
+      document.getElementById('edit-volume').value = item.volume || '';
+      document.getElementById('edit-date').value = item.date || '';
+      document.getElementById('edit-phone').value = item.realPhone || item.phone || '';
+      document.getElementById('edit-note').value = item.note || '';
+
+      document.getElementById('editModal').classList.add('active');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('active');
     }
 
     async function deleteElan(id) {
@@ -484,6 +629,7 @@
         const waLink = `https://wa.me/${ADMIN_PHONE}?text=${waText}`;
         const telLink = `tel:${ADMIN_PHONE}`;
 
+        const editBtn = `<button type="button" class="btn btn-orange" onclick="openEditModal(${item.id})">✏️ Redaktə</button>`;
         const deleteBtn = isAdmin ? `<button type="button" class="btn btn-red" onclick="deleteElan(${item.id})">🗑️ Sil</button>` : '';
         
         let badgeClass = 'badge-blue';
@@ -522,6 +668,7 @@
             <div class="card-footer">
               <a href="${telLink}" class="btn btn-blue">📞 Zəng Et</a>
               <a href="${waLink}" target="_blank" class="btn btn-green">💬 WhatsApp</a>
+              ${editBtn}
               ${deleteBtn}
             </div>
           </div>
@@ -621,6 +768,32 @@
       document.getElementById('form-operator').addEventListener('submit', function(e) {
         e.preventDefault();
         saveNewElan(this, 'OPERATOR VAKANSİYASI', 'elanlar-vakansiya');
+      });
+
+      document.getElementById('form-edit-elan').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const editId = document.getElementById('edit-id').value;
+        const existing = sampleData.find(x => String(x.id) === String(editId));
+        if (!existing) return;
+
+        const updatedPayload = {
+          ...existing,
+          person: document.getElementById('edit-person').value.trim(),
+          title: document.getElementById('edit-title').value.trim(),
+          from: document.getElementById('edit-from').value.trim(),
+          to: document.getElementById('edit-to').value.trim(),
+          weight: document.getElementById('edit-weight').value.trim(),
+          volume: document.getElementById('edit-volume').value.trim(),
+          date: document.getElementById('edit-date').value,
+          realPhone: document.getElementById('edit-phone').value.trim(),
+          note: document.getElementById('edit-note').value.trim()
+        };
+
+        const ok = await syncToSupabase('update', updatedPayload);
+        if (ok) {
+          closeEditModal();
+          alert("Elan uğurla yeniləndi!");
+        }
       });
 
       loadAllData();
