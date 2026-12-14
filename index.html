@@ -266,15 +266,33 @@
   </div>
 
   <script>
-    // Supabase Qoşulma Parametrləri
     const SUPABASE_URL = 'https://nkqiwluopdwxwlyszmfb.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_Al7O-vzLlwRMbS_ZI1r9EQ__OcLPsGe';
     const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let isAdmin = false;
     const ADMIN_PASSWORD = "161282";
-    const ADMIN_PHONE = "994557884406"; 
+    const ADMIN_PHONE = "994557884406";
     let sampleData = [];
+
+    function toggleAdmin() {
+      if (isAdmin) {
+        isAdmin = false;
+        const btn = document.getElementById('admin-status-btn');
+        if (btn) btn.textContent = '🔒 Admin Girişi';
+        renderAllViews();
+        return;
+      }
+      const entered = prompt("Admin şifrəsini daxil edin:");
+      if (entered === ADMIN_PASSWORD) {
+        isAdmin = true;
+        const btn = document.getElementById('admin-status-btn');
+        if (btn) btn.textContent = '🔓 Admin (Çıxış)';
+        renderAllViews();
+      } else if (entered !== null) {
+        alert("Şifrə yanlışdır!");
+      }
+    }
 
     function parseRowFromSupabase(row) {
       let extra = {};
@@ -390,6 +408,15 @@
       }
     }
 
+    async function deleteElan(id) {
+      if (!isAdmin) {
+        alert("Elan silmək üçün əvvəlcə Admin girişi edin.");
+        return;
+      }
+      if (!confirm("Bu elanı bazadan silmək istədiyinizə əminsiniz?")) return;
+      await syncToSupabase('delete', { id });
+    }
+
     function handleApkDownload(e) {
       e.preventDefault();
       const fallbackDriveUrl = "https://drive.google.com/uc?export=download&id=1WdIN2XRhR2jBuNBEQOAcV7lqYC7L0Wdd";
@@ -413,7 +440,7 @@
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       
       const targetTab = document.getElementById(tabId);
-      if(targetTab) targetTab.classList.add('active');
+      if (targetTab) targetTab.classList.add('active');
 
       if (!btnElement) {
         const navBtns = document.querySelectorAll('.nav-btn');
@@ -427,7 +454,7 @@
           'operator-yerlesdir': 6, 
           'elanlar-vakansiya': 7
         };
-        if(tabMap[tabId] !== undefined) btnElement = navBtns[tabMap[tabId]];
+        if (tabMap[tabId] !== undefined) btnElement = navBtns[tabMap[tabId]];
       }
       if (btnElement) btnElement.classList.add('active');
       
@@ -446,7 +473,7 @@
       container.innerHTML = '';
 
       const filtered = sampleData.filter(x => allowedTypes.includes(x.type));
-      if(filtered.length === 0) {
+      if (filtered.length === 0) {
         container.innerHTML = '<p style="text-align:center; color:#64748b; padding:15px;">Hələ ki bu bölmə üzrə aktiv elan yoxdur.</p>';
         return;
       }
@@ -460,16 +487,16 @@
         const deleteBtn = isAdmin ? `<button type="button" class="btn btn-red" onclick="deleteElan(${item.id})">🗑️ Sil</button>` : '';
         
         let badgeClass = 'badge-blue';
-        if(item.type === 'MAŞIN ELANI') badgeClass = 'badge-orange';
-        if(item.type === 'SÜRÜCÜ VAKANSİYASI') badgeClass = 'badge-driver';
-        if(item.type === 'OPERATOR VAKANSİYASI') badgeClass = 'badge-operator';
+        if (item.type === 'MAŞIN ELANI') badgeClass = 'badge-orange';
+        if (item.type === 'SÜRÜCÜ VAKANSİYASI') badgeClass = 'badge-driver';
+        if (item.type === 'OPERATOR VAKANSİYASI') badgeClass = 'badge-operator';
 
         let weightVolumeText = '';
-        if(item.weight && item.volume) {
+        if (item.weight && item.volume) {
           weightVolumeText = `⚖️ <span class="label">Çəki / Tutum:</span> ${item.weight} | 📦 ${item.volume}`;
-        } else if(item.weight) {
+        } else if (item.weight) {
           weightVolumeText = `⚖️ <span class="label">Çəki / Tutum:</span> ${item.weight}`;
-        } else if(item.volume) {
+        } else if (item.volume) {
           weightVolumeText = `📦 <span class="label">Həcm / Tutum:</span> ${item.volume}`;
         }
 
@@ -608,10 +635,10 @@
       const timeStr = `${dd}.${mm}.${now.getFullYear()} ${now.toTimeString().slice(0, 5)}`;
 
       let weightVal = formData.get('weight') || '';
-      if(weightVal && !weightVal.includes('Ton') && !isNaN(parseFloat(weightVal))) weightVal += " Ton";
+      if (weightVal && !weightVal.includes('Ton') && !isNaN(parseFloat(weightVal))) weightVal += " Ton";
 
       let volumeVal = formData.get('volume') || '';
-      if(volumeVal && !volumeVal.includes('m³') && !isNaN(parseFloat(volumeVal))) volumeVal += " m³";
+      if (volumeVal && !volumeVal.includes('m³') && !isNaN(parseFloat(volumeVal))) volumeVal += " m³";
 
       const rawPhone = formData.get('phone');
       const maskedPhone = rawPhone.length > 6 ? rawPhone.slice(0, 6) + "******" : rawPhone;
@@ -637,34 +664,9 @@
       const saved = await syncToSupabase('add', newElan);
       if (saved) {
         form.reset();
-        alert(type + " Uğurla Əlavə Olundu və Mərkəzi Bazaya Yazıldı!");
+        alert(type + " uğurla mərkəzi bazaya əlavə edildi!");
         switchTab(targetTab);
       }
-    }
-
-    async function deleteElan(id) {
-      if(confirm("Bu elanı silməyə əminsiniz?")) {
-        await syncToSupabase('delete', { id: id });
-      }
-    }
-
-    function toggleAdmin() {
-      if(!isAdmin) {
-        let pass = prompt("Admin Şifrəsini daxil edin:");
-        if(pass === ADMIN_PASSWORD) {
-          isAdmin = true;
-          document.getElementById('admin-status-btn').innerText = "✅ Admin Aktivdir";
-          document.getElementById('admin-status-btn').style.background = "#22c55e";
-          alert("Admin girişi uğurludur!");
-        } else {
-          alert("Yanlış şifrə!");
-        }
-      } else {
-        isAdmin = false;
-        document.getElementById('admin-status-btn').innerText = "🔒 Admin Girişi";
-        document.getElementById('admin-status-btn').style.background = "#ff5722";
-      }
-      renderAllViews();
     }
   </script>
 </body>
