@@ -13,6 +13,8 @@
   <link rel="apple-touch-icon-precomposed" href="logo_v3.jpeg?v=100">
   <link rel="manifest" href='data:application/manifest+json,{"name":"YEVLAX LOGİSTİKA VƏ KADR MƏRKƏZİ","short_name":"YEVLAX MƏRKƏZ","start_url":".","display":"standalone","background_color":"#0b1329","theme_color":"#0b1329","icons":[{"src":"logo_v3.jpeg?v=100","sizes":"192x192","type":"image/jpeg","purpose":"any"},{"src":"logo_v3.jpeg?v=100","sizes":"512x512","type":"image/jpeg","purpose":"any"}]}'>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     :root {
       --bg-color: #0b1329;
@@ -264,55 +266,127 @@
   </div>
 
   <script>
-    const WORKER_URL = "https://yevlax-logistika-qaraji-az.workers.dev/elanlar";
+    // Supabase Qoşulma Parametrləri
+    const SUPABASE_URL = 'https://nkqiwluopdwxwlyszmfb.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Al7O-vzLlwRMbS_ZI1r9EQ__OcLPsGe';
+    const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     let isAdmin = false;
     const ADMIN_PASSWORD = "161282";
     const ADMIN_PHONE = "994557884406"; 
-
     let sampleData = [];
+
+    function parseRowFromSupabase(row) {
+      let extra = {};
+      if (row.notes) {
+        try {
+          extra = JSON.parse(row.notes);
+        } catch (e) {
+          extra = { note: row.notes };
+        }
+      }
+      const routeParts = (row.route || '').split('➔').map(s => s.trim());
+      const fromVal = extra.from || routeParts[0] || '';
+      const toVal = extra.to || routeParts[1] || '';
+      const rawPhone = row.phone || '';
+      const maskedPhone = rawPhone.length > 6 ? rawPhone.slice(0, 6) + "******" : rawPhone;
+
+      return {
+        id: row.id,
+        type: row.category || 'YÜK ELANI',
+        status: 'BAZADADIR',
+        time: extra.time || '',
+        title: row.title || '',
+        from: fromVal,
+        to: toVal,
+        weight: extra.weight || '',
+        volume: extra.volume || '',
+        note: extra.note || '',
+        person: extra.person || 'İstifadəçi',
+        date: extra.date || '',
+        phone: maskedPhone,
+        realPhone: rawPhone,
+        pin: extra.pin || ''
+      };
+    }
 
     async function loadAllData() {
       try {
-        const res = await fetch(WORKER_URL + "?t=" + Date.now(), { mode: 'cors', cache: 'no-store' });
-        if(res.ok) {
-          const remoteData = await res.json();
-          if(Array.isArray(remoteData)) {
-            sampleData = remoteData;
-            localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
-            renderAllViews();
-            return;
-          }
+        const { data, error } = await _supabase
+          .from('elanlar')
+          .select('*')
+          .order('id', { ascending: false });
+
+        if (!error && Array.isArray(data)) {
+          sampleData = data.map(parseRowFromSupabase);
+          localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
+          renderAllViews();
+          return;
         }
-      } catch(e) {
-        console.log("Mərkəzi baza xətası.");
+      } catch (e) {
+        console.log("Supabase oxuma xətası:", e);
       }
 
       const cached = localStorage.getItem('yevlax_elanlar_cache');
-      if(cached) {
-        try { sampleData = JSON.parse(cached); } catch(err) { sampleData = []; }
+      if (cached) {
+        try { sampleData = JSON.parse(cached); } catch (err) { sampleData = []; }
       }
       renderAllViews();
     }
 
-    async function syncToCloudflare(actionType, dataPayload) {
-      if(actionType === 'add') {
-        sampleData.unshift(dataPayload);
-      } else if(actionType === 'delete') {
-        sampleData = sampleData.filter(x => x.id !== dataPayload.id);
-      }
-      
-      localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
-      renderAllViews();
+    async function syncToSupabase(actionType, dataPayload) {
+      if (actionType === 'add') {
+        const dbRecord = {
+          category: dataPayload.type,
+          title: dataPayload.title,
+          route: `${dataPayload.from} ➔ ${dataPayload.to}`,
+          phone: dataPayload.realPhone,
+          notes: JSON.stringify({
+            person: dataPayload.person,
+            from: dataPayload.from,
+            to: dataPayload.to,
+            weight: dataPayload.weight,
+            volume: dataPayload.volume,
+            date: dataPayload.date,
+            time: dataPayload.time,
+            note: dataPayload.note,
+            pin: dataPayload.pin
+          })
+        };
 
-      try {
-        await fetch(WORKER_URL, {
-          method: 'POST',
-          mode: 'cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: actionType, data: dataPayload, id: dataPayload?.id })
-        });
-      } catch(e) {
-        console.log("Mərkəzi bazaya yazılmadı.");
+        const { data, error } = await _supabase
+          .from('elanlar')
+          .insert([dbRecord])
+          .select();
+
+        if (error) {
+          alert("Mərkəzi bazaya yazılarkən xəta baş verdi: " + error.message);
+          return false;
+        }
+
+        if (data && data[0]) {
+          sampleData.unshift(parseRowFromSupabase(data[0]));
+        } else {
+          sampleData.unshift(dataPayload);
+        }
+        localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
+        renderAllViews();
+        return true;
+      } else if (actionType === 'delete') {
+        const { error } = await _supabase
+          .from('elanlar')
+          .delete()
+          .eq('id', dataPayload.id);
+
+        if (error) {
+          alert("Bazadan silinmədi (Silmə icazəsi bağlı ola bilər): " + error.message);
+          return false;
+        }
+
+        sampleData = sampleData.filter(x => x.id !== dataPayload.id);
+        localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
+        renderAllViews();
+        return true;
       }
     }
 
@@ -523,7 +597,7 @@
       });
 
       loadAllData();
-      setInterval(loadAllData, 3000);
+      setInterval(loadAllData, 5000);
     });
 
     async function saveNewElan(form, type, targetTab) {
@@ -560,15 +634,17 @@
         pin: formData.get('pin')
       };
 
-      await syncToCloudflare('add', newElan);
-      form.reset();
-      alert(type + " Uğurla Əlavə Olundu və Mərkəzi Bazaya Yazıldı!");
-      switchTab(targetTab);
+      const saved = await syncToSupabase('add', newElan);
+      if (saved) {
+        form.reset();
+        alert(type + " Uğurla Əlavə Olundu və Mərkəzi Bazaya Yazıldı!");
+        switchTab(targetTab);
+      }
     }
 
     async function deleteElan(id) {
       if(confirm("Bu elanı silməyə əminsiniz?")) {
-        await syncToCloudflare('delete', { id: id });
+        await syncToSupabase('delete', { id: id });
       }
     }
 
@@ -590,11 +666,6 @@
       }
       renderAllViews();
     }
-    // Supabase Qoşulma Parametrləri
-    const SUPABASE_URL = 'https://jwwviagfkguuzhrxfdyn.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_IYsefan9WZCb9_yo6c3nVQ_mS7FVubP';
-
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   </script>
 </body>
 </html>
