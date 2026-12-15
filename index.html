@@ -10,11 +10,11 @@
   <title>YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</title>
 
   <link rel="canonical" href="https://yevlax-logistika.vercel.app/">
-  <link rel="icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=502">
-  <link rel="shortcut icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=502">
-  <link rel="apple-touch-icon" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=502">
-  <link rel="apple-touch-icon-precomposed" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=502">
-  <link rel="manifest" href="https://yevlax-logistika.vercel.app/manifest.json?v=502">
+  <link rel="icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=503">
+  <link rel="shortcut icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=503">
+  <link rel="apple-touch-icon" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=503">
+  <link rel="apple-touch-icon-precomposed" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=503">
+  <link rel="manifest" href="https://yevlax-logistika.vercel.app/manifest.json?v=503">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -47,8 +47,6 @@
       justify-content: center;
     }
     .banner-img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; }
-    .header-logo-container { position: absolute; top: 10px; left: 12px; z-index: 10; }
-    .header-logo { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #ff5722; box-shadow: 0 4px 10px rgba(0,0,0,0.6); object-fit: cover; background-color: #ffffff; }
     .admin-status {
       position: absolute; top: 10px; right: 12px; background: var(--accent-orange); color: #fff;
       padding: 7px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px;
@@ -193,7 +191,6 @@
 
     @media (max-width: 600px) {
       header { height: 21vh; min-height: 130px; }
-      .header-logo { width: 48px; height: 48px; }
       .admin-status { font-size: 11px; padding: 6px 10px; }
       nav { padding: 8px 6px; gap: 6px; }
       .nav-btn { padding: 8px 10px; font-size: 11.5px; }
@@ -205,9 +202,6 @@
 </head>
 <body>
   <header>
-    <div class="header-logo-container">
-      <img src="logo_v3.jpeg?v=502" alt="Yevlax Logistika Loqo Stikeri" class="header-logo" onerror="this.style.display='none'">
-    </div>
     <img src="banner.jpg" alt="YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ" class="banner-img">
     <div id="admin-status-btn" class="admin-status" onclick="toggleAdmin()">🔒 Admin Girişi</div>
   </header>
@@ -239,7 +233,7 @@
       <div class="action-stack">
         <a href="https://wa.me/994557884406" target="_blank" rel="noopener noreferrer" class="btn-action btn-whatsapp-bg">💬 BİR KLİKLƏ WHATSAPP-LA ƏLAQƏ</a>
         <a href="https://t.me/yevlax_logistika_bot" target="_blank" rel="noopener noreferrer" class="btn-action btn-telegram-bg">✈️ TELEGRAM İLƏ ƏLAQƏ</a>
-        <button type="button" id="installAppBtn" class="btn-action btn-apk-bg" onclick="handleInstallClick()">📱 MOBİL TƏTBİQİ YÜKLƏ</button>
+        <button type="button" id="installAppBtn" class="btn-action btn-apk-bg" onclick="handleInstallClick()">📱 MOBİL TƏTBİQİ EKRANA YÜKLƏ</button>
 
         <div id="installGuideBox" class="security-note" style="display:none;"></div>
 
@@ -271,7 +265,7 @@
           <input type="text" name="to" placeholder="Məs: Gəncə, Şəki..." required>
         </div>
         <div class="form-group">
-          <label>Yükün Növü / Təsviri:</label>
+          <label>Yükün növü / Təsviri:</label>
           <input type="text" name="title" placeholder="Məs: Tikinti materialları, mebel..." required>
         </div>
         <div class="form-row">
@@ -300,7 +294,7 @@
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
           <input type="password" name="pin" inputmode="numeric" maxlength="4" placeholder="Məs: 1234" required>
         </div>
-        <button type="submit" class="submit-btn btn-green-form">📦 Yükü Elan Et</button>
+        <button type="submit" class="submit-btn btn-green-form">📦 Yükün növünü Elan Et</button>
       </form>
     </div>
 
@@ -455,7 +449,7 @@
           <input type="text" id="edit-person" required>
         </div>
         <div class="form-group">
-          <label>Detay / Yük / Model / Peşə:</label>
+          <label>Yükün növü / Model / Texnika:</label>
           <input type="text" id="edit-title" required>
         </div>
         <div class="form-row">
@@ -505,7 +499,6 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_Al7O-vzLlwRMbS_ZI1r9EQ__OcLPsGe';
     const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const APK_DOWNLOAD_URL = "/yevlax-logistika.apk";
     let isAdmin = false;
     const ADMIN_PASSWORD = "161282";
     const ADMIN_PHONE = "994557884406";
@@ -516,16 +509,6 @@
       e.preventDefault();
       deferredInstallPrompt = e;
     });
-
-    function triggerDirectApkDownload() {
-      const link = document.createElement('a');
-      link.href = APK_DOWNLOAD_URL;
-      link.setAttribute('download', 'Yevlax_Logistika.apk');
-      link.rel = 'noopener noreferrer';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
 
     function handleInstallClick() {
       const guideBox = document.getElementById('installGuideBox');
@@ -539,18 +522,13 @@
 
       const ua = navigator.userAgent || '';
       const isIOS = /iPhone|iPad|iPod/i.test(ua);
-      if (isIOS) {
-        if (guideBox) {
-          guideBox.style.display = 'block';
-          guideBox.innerHTML = '📲 <strong>iPhone / iPad üçün:</strong> Safari-də aşağıdakı <strong>Paylaş (↑)</strong> düyməsinə basın və <strong>"Ana ekrana əlavə et"</strong> seçin.';
-        }
-        return;
-      }
-
-      triggerDirectApkDownload();
       if (guideBox) {
         guideBox.style.display = 'block';
-        guideBox.innerHTML = '📥 <strong>Tətbiq faylı yüklənir...</strong> Yükləmə bitdikdən sonra telefonun <strong>Endirmələr</strong> bölməsindən <code>Yevlax_Logistika.apk</code> faylına toxunaraq quraşdırın.';
+        if (isIOS) {
+          guideBox.innerHTML = '📲 <strong>iPhone / iPad üçün:</strong> Safari-də aşağıdakı <strong>Paylaş (↑)</strong> düyməsinə basın və <strong>"Ana ekrana əlavə et"</strong> seçin.';
+        } else {
+          guideBox.innerHTML = '📲 <strong>Android üçün:</strong> Chrome brauzerinin sağ yuxarı <strong>⋮</strong> menyusundan <strong>"Ana ekrana əlavə et"</strong> və ya <strong>"Tətbiqi quraşdır"</strong> seçin.';
+        }
       }
     }
 
@@ -968,6 +946,12 @@
         if (item.type === 'OPERATOR VAKANSİYASI') badgeClass = 'badge-operator';
 
         const isHR = item.type === 'SÜRÜCÜ VAKANSİYASI' || item.type === 'OPERATOR VAKANSİYASI';
+        const itemLabel = item.type === 'YÜK ELANI'
+          ? 'Yükün növü:'
+          : item.type === 'MAŞIN ELANI'
+            ? 'Model / Markası:'
+            : 'Texnika / Vəzifə:';
+
         const addrLabel = item.type === 'SÜRÜCÜ VAKANSİYASI'
           ? 'Sürücünün ünvanı rayon / şəhər:'
           : item.type === 'OPERATOR VAKANSİYASI'
@@ -999,7 +983,7 @@
               ${item.time ? `<span class="time-stamp">🕒 ${escapeHtml(item.time)}</span>` : ''}
             </div>
             <div class="card-body">
-              <div class="info-row">📋 <span class="label">${isHR ? 'Texnika / Vəzifə:' : 'Detay / Peşə / Yük:'}</span> ${escapeHtml(item.title)}</div>
+              <div class="info-row">📋 <span class="label">${itemLabel}</span> ${escapeHtml(item.title)}</div>
               ${docRow}
               <div class="info-row">📍 <span class="label">${addrLabel}</span> ${routeOrAddrText}</div>
               ${weightVolumeText ? `<div class="info-row">${weightVolumeText}</div>` : ''}
@@ -1041,7 +1025,7 @@
 
       container.innerHTML = matches.map(({ y, m }) => {
         const phoneDisplay = escapeHtml(isAdmin ? (m.realPhone || y.realPhone || m.phone) : (m.phone || y.phone));
-        const waText = encodeURIComponent(`Salam, "${y.title}" yükü və "${m.title}" maşını üzrə əlaqə saxlayıram.`);
+        const waText = encodeURIComponent(`Salam, "${y.title}" yükün növü və "${m.title}" maşını üzrə əlaqə saxlayıram.`);
         return `
           <div class="card">
             <div class="card-header">
@@ -1051,7 +1035,7 @@
             <div class="card-body">
               <div class="info-row">📍 <span class="label">Yük Marşrutu:</span> ${escapeHtml(y.from)} ➔ ${escapeHtml(y.to)}</div>
               <div class="info-row">🚛 <span class="label">Maşın Marşrutu:</span> ${escapeHtml(m.from)} ➔ ${escapeHtml(m.to)}</div>
-              <div class="info-row">📦 <span class="label">Yük:</span> ${escapeHtml(y.title)} (${escapeHtml(y.person)})</div>
+              <div class="info-row">📦 <span class="label">Yükün növü:</span> ${escapeHtml(y.title)} (${escapeHtml(y.person)})</div>
               <div class="info-row">🚛 <span class="label">Maşın:</span> ${escapeHtml(m.title)} (${escapeHtml(m.person)})</div>
               <div class="info-row">📞 <span class="label">Əlaqə:</span> <span class="phone-number">${phoneDisplay}</span></div>
             </div>
