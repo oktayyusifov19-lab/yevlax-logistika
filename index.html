@@ -82,7 +82,6 @@
     .btn-apk-bg { background: #0f172a; }
     .banner-card { background: #0f172a; color: #ffffff; padding: 14px; border-radius: 8px; text-align: center; margin-top: 5px; }
 
-    /* Şəkillərə uyğun yenilənmiş Form Dizaynı */
     .form-title {
       text-align: center; font-size: 20px; font-weight: 800;
       color: #0f172a; margin-bottom: 4px; line-height: 1.3;
@@ -232,7 +231,6 @@
       </div>
     </div>
 
-    <!-- YÜK ELANI YERLƏŞDİR (image_2d6b8b.png) -->
     <div id="yuk-yerlesdir" class="tab-content">
       <h2 class="form-title">📦 Yük Elanı Yerləşdir</h2>
       <p class="form-subtitle">&nbsp;</p>
@@ -283,7 +281,6 @@
       </form>
     </div>
 
-    <!-- MAŞIN ELANI YERLƏŞDİR (image_2d6862.png) -->
     <div id="masin-yerlesdir" class="tab-content">
       <h2 class="form-title">🚛 Maşın Elanı Yerləşdir</h2>
       <p class="form-subtitle">Məlumatları daxil edərək elanınızı paylaşın</p>
@@ -334,14 +331,14 @@
       </form>
     </div>
 
-    <!-- SÜRÜCÜ VAKANSİYASI / İŞ AXTARIŞ ELANI (image_2d6bca.png) -->
+    <!-- SÜRÜCÜ VAKANSİYASI / İŞ AXTARIŞ ELANI -->
     <div id="driver-yerlesdir" class="tab-content">
       <h2 class="form-title">👨‍✈️ Sürücü Vakansiyası / İş Axtarış Elanı</h2>
       <p class="form-subtitle">&nbsp;</p>
       <form id="form-driver">
         <div class="form-group">
           <label>Ad və Soyad:</label>
-          <input type="text" name="person" required>
+          <input type="text" name="person" placeholder="Məs: Elvin Məmmədov" required>
         </div>
         <div class="form-group">
           <label>Texnika və Vəzifə Növü:</label>
@@ -357,28 +354,28 @@
         </div>
         <div class="form-group">
           <label>Sürücünün ünvanı rayon / şəhər:</label>
-          <input type="text" name="from" value="Yevlax" required>
+          <input type="text" name="from" placeholder="Məs: rayon / şəhər" required>
         </div>
         <div class="form-group">
           <label>Əlaqə Nömrəsi:</label>
-          <input type="text" name="phone" required>
+          <input type="text" name="phone" placeholder="Məs: +994 (50) 123-45-67" required>
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" maxlength="4" required>
+          <input type="password" name="pin" maxlength="4" placeholder="Məs: 1234" required>
         </div>
         <button type="submit" class="submit-btn btn-driver-form">👨‍✈️ Sürücü Elanını Yerləşdir</button>
       </form>
     </div>
 
-    <!-- OPERATOR VAKANSİYASI / İŞ AXTARIŞ ELANI (WhatsApp Image 2026-12-15 at 09.32.45.jpeg) -->
+    <!-- OPERATOR VAKANSİYASI / İŞ AXTARIŞ ELANI -->
     <div id="operator-yerlesdir" class="tab-content">
       <h2 class="form-title">⚙️ Operator Vakansiyası / İş Axtarış Elanı</h2>
       <p class="form-subtitle">&nbsp;</p>
       <form id="form-operator">
         <div class="form-group">
           <label>Ad və Soyad:</label>
-          <input type="text" name="person" required>
+          <input type="text" name="person" placeholder="Məs: Oktay Yusifov" required>
         </div>
         <div class="form-group">
           <label>Texnika / Vəzifə Növü:</label>
@@ -390,7 +387,7 @@
         </div>
         <div class="form-group">
           <label>Operatorun ünvanı rayon / şəhər:</label>
-          <input type="text" name="from" value="Yevlax" required>
+          <input type="text" name="from" placeholder="Məs: rayon / şəhər" required>
         </div>
         <div class="form-group">
           <label>İş Təcrübəsi və Qeyd:</label>
@@ -398,11 +395,11 @@
         </div>
         <div class="form-group">
           <label>Əlaqə Nömrəsi:</label>
-          <input type="text" name="phone" required>
+          <input type="text" name="phone" placeholder="Məs: +994 (50) 123-45-67" required>
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" maxlength="4" required>
+          <input type="password" name="pin" maxlength="4" placeholder="Məs: 1234" required>
         </div>
         <button type="submit" class="submit-btn btn-operator-form">⚙️ Operator Elanını Yerləşdir</button>
       </form>
@@ -806,10 +803,6 @@
       const saved = await syncToSupabase('add', payload);
       if (saved) {
         e.target.reset();
-        const addrInput = e.target.querySelector('input[name="from"]');
-        if (addrInput && (categoryName === 'SÜRÜCÜ VAKANSİYASI' || categoryName === 'OPERATOR VAKANSİYASI')) {
-          addrInput.value = 'Yevlax';
-        }
         switchTab(redirectTab);
       }
     }
