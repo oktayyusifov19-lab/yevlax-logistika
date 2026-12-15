@@ -239,7 +239,7 @@
       <div class="action-stack">
         <a href="https://wa.me/994557884406" target="_blank" rel="noopener noreferrer" class="btn-action btn-whatsapp-bg">💬 BİR KLİKLƏ WHATSAPP-LA ƏLAQƏ</a>
         <a href="https://t.me/yevlax_logistika_bot" target="_blank" rel="noopener noreferrer" class="btn-action btn-telegram-bg">✈️ TELEGRAM İLƏ ƏLAQƏ</a>
-        <button type="button" id="installAppBtn" class="btn-action btn-apk-bg" onclick="handleInstallClick()">📱 MOBİL TƏTBİQİ EKRANA YÜKLƏ</button>
+        <button type="button" id="installAppBtn" class="btn-action btn-apk-bg" onclick="handleInstallClick()">📱 MOBİL TƏTBİQİ YÜKLƏ</button>
 
         <div id="installGuideBox" class="security-note" style="display:none;"></div>
 
@@ -505,6 +505,7 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_Al7O-vzLlwRMbS_ZI1r9EQ__OcLPsGe';
     const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const APK_DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1WdIN2XRhR2jBuNBEQOAcV7lqYC7L0Wdd";
     let isAdmin = false;
     const ADMIN_PASSWORD = "161282";
     const ADMIN_PHONE = "994557884406";
@@ -515,6 +516,16 @@
       e.preventDefault();
       deferredInstallPrompt = e;
     });
+
+    function triggerDirectApkDownload() {
+      const link = document.createElement('a');
+      link.href = APK_DOWNLOAD_URL;
+      link.setAttribute('download', 'Yevlax_Logistika.apk');
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
 
     function handleInstallClick() {
       const guideBox = document.getElementById('installGuideBox');
@@ -528,13 +539,18 @@
 
       const ua = navigator.userAgent || '';
       const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      if (isIOS) {
+        if (guideBox) {
+          guideBox.style.display = 'block';
+          guideBox.innerHTML = '📲 <strong>iPhone / iPad üçün:</strong> Safari-də aşağıdakı <strong>Paylaş (↑)</strong> düyməsinə basın və <strong>"Ana ekrana əlavə et"</strong> seçin.';
+        }
+        return;
+      }
+
+      triggerDirectApkDownload();
       if (guideBox) {
         guideBox.style.display = 'block';
-        if (isIOS) {
-          guideBox.innerHTML = '📲 <strong>iPhone / iPad üçün:</strong> Safari-də aşağıdakı <strong>Paylaş (↑)</strong> düyməsinə basın və <strong>"Ana ekrana əlavə et"</strong> seçin.';
-        } else {
-          guideBox.innerHTML = '📲 <strong>Android üçün:</strong> Brauzerin sağ yuxarı <strong>⋮</strong> menyusundan <strong>"Ana ekrana əlavə et"</strong> və ya <strong>"Tətbiqi quraşdır"</strong> seçin.';
-        }
+        guideBox.innerHTML = '📥 <strong>Tətbiq faylı yüklənir...</strong> Yükləmə bitdikdən sonra telefonun <strong>Endirmələr</strong> bölməsindən fayla toxunaraq quraşdırın.';
       }
     }
 
