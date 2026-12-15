@@ -10,11 +10,11 @@
   <title>YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</title>
 
   <link rel="canonical" href="https://yevlax-logistika.vercel.app/">
-  <link rel="icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=501">
-  <link rel="shortcut icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=501">
-  <link rel="apple-touch-icon" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=501">
-  <link rel="apple-touch-icon-precomposed" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=501">
-  <link rel="manifest" href="https://yevlax-logistika.vercel.app/manifest.json?v=501">
+  <link rel="icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=502">
+  <link rel="shortcut icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=502">
+  <link rel="apple-touch-icon" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=502">
+  <link rel="apple-touch-icon-precomposed" href="https://yevlax-logistika.vercel.app/logo_v3.jpeg?v=502">
+  <link rel="manifest" href="https://yevlax-logistika.vercel.app/manifest.json?v=502">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -206,7 +206,7 @@
 <body>
   <header>
     <div class="header-logo-container">
-      <img src="logo_v3.jpeg?v=501" alt="Yevlax Logistika Loqo Stikeri" class="header-logo" onerror="this.style.display='none'">
+      <img src="logo_v3.jpeg?v=502" alt="Yevlax Logistika Loqo Stikeri" class="header-logo" onerror="this.style.display='none'">
     </div>
     <img src="banner.jpg" alt="YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ" class="banner-img">
     <div id="admin-status-btn" class="admin-status" onclick="toggleAdmin()">🔒 Admin Girişi</div>
@@ -505,7 +505,7 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_Al7O-vzLlwRMbS_ZI1r9EQ__OcLPsGe';
     const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const APK_DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1WdIN2XRhR2jBuNBEQOAcV7lqYC7L0Wdd";
+    const APK_DOWNLOAD_URL = "/yevlax-logistika.apk";
     let isAdmin = false;
     const ADMIN_PASSWORD = "161282";
     const ADMIN_PHONE = "994557884406";
@@ -550,7 +550,7 @@
       triggerDirectApkDownload();
       if (guideBox) {
         guideBox.style.display = 'block';
-        guideBox.innerHTML = '📥 <strong>Tətbiq faylı yüklənir...</strong> Yükləmə bitdikdən sonra telefonun <strong>Endirmələr</strong> bölməsindən fayla toxunaraq quraşdırın.';
+        guideBox.innerHTML = '📥 <strong>Tətbiq faylı yüklənir...</strong> Yükləmə bitdikdən sonra telefonun <strong>Endirmələr</strong> bölməsindən <code>Yevlax_Logistika.apk</code> faylına toxunaraq quraşdırın.';
       }
     }
 
