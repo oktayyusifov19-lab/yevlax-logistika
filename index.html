@@ -2,7 +2,11 @@
 <html lang="az">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0b1329">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Yevlax Logistika">
   <title>YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</title>
 
   <link rel="canonical" href="https://yevlax-logistika.vercel.app/">
@@ -21,8 +25,10 @@
       --text-color: #1e293b;
       --accent-orange: #ff5722;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-color);
       color: var(--text-color);
@@ -32,18 +38,20 @@
       text-align: center;
       background: #000;
       width: 100%;
-      height: 30vh;
+      height: 26vh;
+      min-height: 145px;
+      max-height: 240px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .banner-img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; }
-    .header-logo-container { position: absolute; top: 10px; left: 15px; z-index: 10; }
-    .header-logo { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #ff5722; box-shadow: 0 4px 10px rgba(0,0,0,0.6); object-fit: cover; background-color: #ffffff; }
+    .header-logo-container { position: absolute; top: 10px; left: 12px; z-index: 10; }
+    .header-logo { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #ff5722; box-shadow: 0 4px 10px rgba(0,0,0,0.6); object-fit: cover; background-color: #ffffff; }
     .admin-status {
-      position: absolute; top: 12px; right: 15px; background: var(--accent-orange); color: #fff;
-      padding: 6px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px;
+      position: absolute; top: 10px; right: 12px; background: var(--accent-orange); color: #fff;
+      padding: 7px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.5); z-index: 10; user-select: none;
     }
     nav {
@@ -52,72 +60,76 @@
     }
     .nav-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; width: 100%; }
     .nav-btn {
-      background: #ffffff; color: #0f172a; border: none; padding: 7px 12px;
-      border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer;
-      transition: all 0.2s ease-in-out; display: inline-flex; align-items: center; gap: 5px;
+      background: #ffffff; color: #0f172a; border: none; padding: 9px 12px;
+      min-height: 38px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer;
+      transition: all 0.2s ease-in-out; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       box-shadow: 0 3px 5px rgba(0,0,0,0.3);
     }
     .nav-btn.nav-esas { background: #334155; color: #fff; }
     .nav-btn.nav-logistics { background: #1e3a8a; color: #fff; }
     .nav-btn.nav-match { background: #253b80; color: #fff; }
     .nav-btn.nav-hr { background: #0d9488; color: #fff; }
-    .nav-btn.active { transform: scale(1.05); box-shadow: 0 0 10px rgba(255,255,255,0.6); border: 2px solid #fff; }
-    .nav-btn:hover { transform: translateY(-2px); }
-    .container { max-width: 650px; margin: 0 auto 30px auto; padding: 0 12px; }
+    .nav-btn.active { transform: scale(1.04); box-shadow: 0 0 10px rgba(255,255,255,0.6); border: 2px solid #fff; }
+    .nav-btn:hover { transform: translateY(-1px); }
+    .container { max-width: 650px; margin: 0 auto 30px auto; padding: 0 10px; }
     .tab-content {
-      display: none; background: #ffffff; color: #1e293b; padding: 20px 18px;
+      display: none; background: #ffffff; color: #1e293b; padding: 18px 14px;
       border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
     .tab-content.active { display: block !important; }
-    .main-title { text-align: center; font-size: 18px; font-weight: 900; color: #0f172a; margin-top: 0; margin-bottom: 5px; }
-    .sub-title { text-align: center; color: #22c55e; font-weight: 800; font-size: 13px; margin-bottom: 15px; }
-    .action-stack { display: flex; flex-direction: column; gap: 12px; }
+    .main-title { text-align: center; font-size: 17px; font-weight: 900; color: #0f172a; margin-top: 0; margin-bottom: 5px; }
+    .sub-title { text-align: center; color: #16a34a; font-weight: 800; font-size: 12.5px; margin-bottom: 14px; }
+    .action-stack { display: flex; flex-direction: column; gap: 11px; }
     .btn-action {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 14px; border: none; border-radius: 8px; font-size: 14px;
+      width: 100%; padding: 14px; min-height: 48px; border: none; border-radius: 10px; font-size: 13.5px;
       font-weight: 800; color: #ffffff; cursor: pointer; text-decoration: none;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.4px;
     }
     .btn-whatsapp-bg { background: #22c55e; }
     .btn-telegram-bg { background: #0284c7; }
     .btn-apk-bg { background: #0f172a; }
-    .banner-card { background: #0f172a; color: #ffffff; padding: 14px; border-radius: 8px; text-align: center; margin-top: 5px; }
+    .security-note {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 10px 12px; font-size: 12px; color: #334155; line-height: 1.45;
+    }
+    .banner-card { background: #0f172a; color: #ffffff; padding: 14px; border-radius: 10px; text-align: center; margin-top: 4px; }
 
     .form-title {
-      text-align: center; font-size: 20px; font-weight: 800;
+      text-align: center; font-size: 19px; font-weight: 800;
       color: #0f172a; margin-bottom: 4px; line-height: 1.3;
     }
     .form-subtitle {
-      text-align: center; font-size: 13px; color: #64748b; margin-bottom: 16px;
+      text-align: center; font-size: 13px; color: #64748b; margin-bottom: 14px;
     }
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: 13px; }
     .form-group label {
-      display: block; font-weight: 700; font-size: 14px;
-      color: #0f172a; margin-bottom: 6px;
+      display: block; font-weight: 700; font-size: 13.5px;
+      color: #0f172a; margin-bottom: 5px;
     }
     .pin-label {
       color: #c26a1a !important; font-weight: 700 !important;
     }
     .pin-hint {
-      font-weight: 500; font-size: 12.5px; color: #d97706;
+      font-weight: 500; font-size: 12px; color: #d97706;
     }
     .form-group input, .form-group textarea, .form-group select {
-      width: 100%; padding: 11px 13px; border: 1px solid #d1d5db;
-      border-radius: 10px; font-size: 14px; color: #0f172a; background: #ffffff;
+      width: 100%; padding: 11px 12px; min-height: 44px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 15px; color: #0f172a; background: #ffffff;
       outline: none; transition: border-color 0.2s;
     }
     .form-group input::placeholder, .form-group textarea::placeholder {
-      color: #9ca3af; font-size: 13.5px;
+      color: #9ca3af; font-size: 13px;
     }
     .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
       border-color: #2563eb;
     }
-    .form-row { display: flex; gap: 12px; }
+    .form-row { display: flex; gap: 10px; }
     .form-row .form-group { flex: 1; }
     .submit-btn {
-      width: 100%; padding: 14px; border: none; border-radius: 10px;
+      width: 100%; padding: 14px; min-height: 48px; border: none; border-radius: 10px;
       font-size: 15px; font-weight: 800; color: #fff; cursor: pointer;
-      margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.15);
     }
     .btn-green-form { background: linear-gradient(90deg, #109e63, #16b364); }
@@ -126,40 +138,40 @@
     .btn-operator-form { background: #b45309; }
 
     .card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
-      padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: relative; margin-bottom: 12px;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 12px 13px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; margin-bottom: 12px;
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .badge-orange { background-color: #ea580c; color: white; font-size: 11px; font-weight: bold; padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
-    .badge-blue { background-color: #1e3a8a; color: white; font-size: 11px; font-weight: bold; padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
-    .badge-driver { background-color: #0d9488; color: white; font-size: 11px; font-weight: bold; padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
-    .badge-operator { background-color: #b45309; color: white; font-size: 11px; font-weight: bold; padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
+    .badge-orange { background-color: #ea580c; color: white; font-size: 11px; font-weight: bold; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
+    .badge-blue { background-color: #1e3a8a; color: white; font-size: 11px; font-weight: bold; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
+    .badge-driver { background-color: #0d9488; color: white; font-size: 11px; font-weight: bold; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
+    .badge-operator { background-color: #b45309; color: white; font-size: 11px; font-weight: bold; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
     .badge-green {
       background-color: #d1e7dd; color: #0f5132; border: 1px solid #badbcc;
-      font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 10px;
+      font-size: 11px; font-weight: bold; padding: 2px 7px; border-radius: 10px;
       display: flex; align-items: center; gap: 4px;
     }
     .badge-green::before { content: "●"; color: #198754; font-size: 8px; }
-    .time-stamp { font-size: 11px; color: #495057; background-color: #e9ecef; padding: 2px 6px; border-radius: 4px; }
-    .card-body { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #333; margin-bottom: 10px; }
-    .info-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .label { font-weight: bold; color: #212529; }
-    .phone-number { color: #198754; font-weight: bold; }
+    .time-stamp { font-size: 11px; color: #495057; background-color: #e9ecef; padding: 2px 7px; border-radius: 5px; }
+    .card-body { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: #334155; margin-bottom: 10px; word-break: break-word; }
+    .info-row { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+    .label { font-weight: 700; color: #0f172a; }
+    .phone-number { color: #15803d; font-weight: 700; }
     .card-footer { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn {
-      border: none; border-radius: 4px; padding: 6px 12px; font-size: 12px; font-weight: bold;
-      color: white; cursor: pointer; display: flex; align-items: center; gap: 4px; text-decoration: none;
+      border: none; border-radius: 7px; padding: 8px 12px; min-height: 36px; font-size: 12px; font-weight: 700;
+      color: white; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none;
     }
-    .btn-blue { background-color: #007bff; }
-    .btn-green { background-color: #25d366; }
+    .btn-blue { background-color: #0284c7; }
+    .btn-green { background-color: #16a34a; }
     .btn-orange { background-color: #f59e0b; color: #ffffff; }
-    .btn-red { background-color: #dc3545; color: white; }
-    .btn:hover { opacity: 0.9; }
+    .btn-red { background-color: #dc2626; color: white; }
+    .btn:hover { opacity: 0.92; }
 
     .modal-overlay {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
-      z-index: 9999; align-items: center; justify-content: center; padding: 14px;
+      z-index: 9999; align-items: center; justify-content: center; padding: 12px;
     }
     .modal-overlay.active { display: flex; }
     .modal-box {
@@ -174,18 +186,20 @@
     .modal-title { font-size: 16px; font-weight: 800; color: #0f172a; }
     .modal-close {
       background: #e2e8f0; color: #0f172a; border: none; border-radius: 6px;
-      padding: 5px 10px; font-weight: bold; cursor: pointer;
+      padding: 6px 11px; font-weight: bold; cursor: pointer;
     }
     .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
-    .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .modal-actions button { flex: 1; padding: 11px; min-height: 42px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
 
-    @media (max-width: 768px) {
-      header { height: 22vh; }
-      nav { padding: 6px; gap: 4px; }
-      .nav-btn { padding: 6px 8px; font-size: 11px; }
+    @media (max-width: 600px) {
+      header { height: 21vh; min-height: 130px; }
+      .header-logo { width: 48px; height: 48px; }
+      .admin-status { font-size: 11px; padding: 6px 10px; }
+      nav { padding: 8px 6px; gap: 6px; }
+      .nav-btn { padding: 8px 10px; font-size: 11.5px; }
       .form-row { flex-direction: column; gap: 0; }
       .card-footer { width: 100%; }
-      .btn { flex: 1; justify-content: center; }
+      .btn { flex: 1 1 45%; justify-content: center; }
     }
   </style>
 </head>
@@ -223,9 +237,15 @@
       <div class="sub-title">100% PULSUZ VƏ KOMİSSİYASIZ XİDMƏT! (0 AZN KOMİSSİYA)</div>
 
       <div class="action-stack">
-        <a href="https://wa.me/994557884406" target="_blank" class="btn-action btn-whatsapp-bg">💬 BİR KLİKLƏ WHATSAPP-LA ƏLAQƏ</a>
-        <a href="https://t.me/yevlax_logistika_bot" target="_blank" class="btn-action btn-telegram-bg">✈️ TELEGRAM İLƏ ƏLAQƏ</a>
-        <a href="https://drive.google.com/uc?export=download&id=1WdIN2XRhR2jBuNBEQOAcV7lqYC7L0Wdd" download="Yevlax_Logistika.apk" id="apkDownloadBtn" class="btn-action btn-apk-bg" onclick="handleApkDownload(event)">📱 MOBİL TƏTBİQİ YÜKLƏ (APK)</a>
+        <a href="https://wa.me/994557884406" target="_blank" rel="noopener noreferrer" class="btn-action btn-whatsapp-bg">💬 BİR KLİKLƏ WHATSAPP-LA ƏLAQƏ</a>
+        <a href="https://t.me/yevlax_logistika_bot" target="_blank" rel="noopener noreferrer" class="btn-action btn-telegram-bg">✈️ TELEGRAM İLƏ ƏLAQƏ</a>
+        <button type="button" id="installAppBtn" class="btn-action btn-apk-bg" onclick="handleInstallClick()">📱 MOBİL TƏTBİQİ EKRANA YÜKLƏ</button>
+
+        <div id="installGuideBox" class="security-note" style="display:none;"></div>
+
+        <div class="security-note">
+          🛡️ <strong>Təhlükəsizlik qeydi:</strong> Yalnız rəsmi linklərdən istifadə edin. PİN kodunuzu kənar şəxslərlə paylaşmayın və şübhəli ödəniş/link tələblərinə inanmayın.
+        </div>
 
         <div class="banner-card">
           <h4 style="margin:0 0 4px 0; font-size:14px;">YÜK, TEXNİKA VƏ KADR MƏRKƏZİ BİR ARADA!</h4>
@@ -270,7 +290,7 @@
         </div>
         <div class="form-group">
           <label>Əlaqə Nömrəsi:</label>
-          <input type="text" name="phone" placeholder="Məs: +994 (50) 123-45-67" required>
+          <input type="tel" name="phone" placeholder="Məs: +994 (50) 123-45-67" required>
         </div>
         <div class="form-group">
           <label>Əlavə Qeyd / Tipi:</label>
@@ -278,7 +298,7 @@
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" maxlength="4" placeholder="Məs: 1234" required>
+          <input type="password" name="pin" inputmode="numeric" maxlength="4" placeholder="Məs: 1234" required>
         </div>
         <button type="submit" class="submit-btn btn-green-form">📦 Yükü Elan Et</button>
       </form>
@@ -320,7 +340,7 @@
         </div>
         <div class="form-group">
           <label>Əlaqə Nömrəsi:</label>
-          <input type="text" name="phone" placeholder="Məs: +994 (50) 123-45-67" required>
+          <input type="tel" name="phone" placeholder="Məs: +994 (50) 123-45-67" required>
         </div>
         <div class="form-group">
           <label>Əlavə Qeyd / Tipi:</label>
@@ -328,7 +348,7 @@
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz: <span class="pin-hint">(Elanın silinməsi və redaktəsi üçün)</span></label>
-          <input type="password" name="pin" maxlength="4" placeholder="Məs: 1234" required>
+          <input type="password" name="pin" inputmode="numeric" maxlength="4" placeholder="Məs: 1234" required>
         </div>
         <button type="submit" class="submit-btn btn-orange-form">🚛 Maşını Elan Et</button>
       </form>
@@ -360,11 +380,11 @@
         </div>
         <div class="form-group">
           <label>Əlaqə Nömrəsi:</label>
-          <input type="text" name="phone" required>
+          <input type="tel" name="phone" required>
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" maxlength="4" required>
+          <input type="password" name="pin" inputmode="numeric" maxlength="4" required>
         </div>
         <button type="submit" class="submit-btn btn-driver-form">👨‍✈️ Sürücü Elanını Yerləşdir</button>
       </form>
@@ -396,11 +416,11 @@
         </div>
         <div class="form-group">
           <label>Əlaqə Nömrəsi:</label>
-          <input type="text" name="phone" required>
+          <input type="tel" name="phone" required>
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" maxlength="4" required>
+          <input type="password" name="pin" inputmode="numeric" maxlength="4" required>
         </div>
         <button type="submit" class="submit-btn btn-operator-form">⚙️ Operator Elanını Yerləşdir</button>
       </form>
@@ -465,7 +485,7 @@
           </div>
           <div class="form-group">
             <label>Əlaqə Nömrəsi:</label>
-            <input type="text" id="edit-phone" required>
+            <input type="tel" id="edit-phone" required>
           </div>
         </div>
         <div class="form-group">
@@ -489,6 +509,43 @@
     const ADMIN_PASSWORD = "161282";
     const ADMIN_PHONE = "994557884406";
     let sampleData = [];
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function handleInstallClick() {
+      const guideBox = document.getElementById('installGuideBox');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(() => {
+          deferredInstallPrompt = null;
+        });
+        return;
+      }
+
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      if (guideBox) {
+        guideBox.style.display = 'block';
+        if (isIOS) {
+          guideBox.innerHTML = '📲 <strong>iPhone / iPad üçün:</strong> Safari-də aşağıdakı <strong>Paylaş (↑)</strong> düyməsinə basın və <strong>"Ana ekrana əlavə et"</strong> seçin.';
+        } else {
+          guideBox.innerHTML = '📲 <strong>Android üçün:</strong> Brauzerin sağ yuxarı <strong>⋮</strong> menyusundan <strong>"Ana ekrana əlavə et"</strong> və ya <strong>"Tətbiqi quraşdır"</strong> seçin.';
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function estimateVolumeFromInputs() {
       const weightInput = document.getElementById('yuk-weight');
@@ -594,7 +651,22 @@
       };
     }
 
+    function saveSafeCache(items) {
+      const safeItems = items.map(({ pin, ...rest }) => rest);
+      localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(safeItems));
+    }
+
     async function loadAllData() {
+      const cached = localStorage.getItem('yevlax_elanlar_cache');
+      if (cached && sampleData.length === 0) {
+        try {
+          sampleData = JSON.parse(cached);
+          renderAllViews();
+        } catch (err) {
+          sampleData = [];
+        }
+      }
+
       try {
         const { data, error } = await _supabase
           .from('elanlar')
@@ -603,7 +675,7 @@
 
         if (!error && Array.isArray(data)) {
           sampleData = data.map(parseRowFromSupabase);
-          localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
+          saveSafeCache(sampleData);
           renderAllViews();
           return;
         }
@@ -611,10 +683,6 @@
         console.log("Supabase oxuma xətası:", e);
       }
 
-      const cached = localStorage.getItem('yevlax_elanlar_cache');
-      if (cached) {
-        try { sampleData = JSON.parse(cached); } catch (err) { sampleData = []; }
-      }
       renderAllViews();
     }
 
@@ -654,7 +722,7 @@
         } else {
           sampleData.unshift(dataPayload);
         }
-        localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
+        saveSafeCache(sampleData);
         renderAllViews();
         return true;
       } else if (actionType === 'update') {
@@ -701,7 +769,7 @@
         }
 
         sampleData = sampleData.filter(x => x.id !== dataPayload.id);
-        localStorage.setItem('yevlax_elanlar_cache', JSON.stringify(sampleData));
+        saveSafeCache(sampleData);
         renderAllViews();
         return true;
       }
@@ -771,17 +839,6 @@
       await syncToSupabase('delete', { id });
     }
 
-    function handleApkDownload(e) {
-      e.preventDefault();
-      const fallbackDriveUrl = "https://drive.google.com/uc?export=download&id=1WdIN2XRhR2jBuNBEQOAcV7lqYC7L0Wdd";
-      fetch('yevlax-logistika.apk', { method: 'HEAD' })
-        .then(response => {
-          if (response.ok) { window.location.href = 'yevlax-logistika.apk'; }
-          else { window.location.href = fallbackDriveUrl; }
-        })
-        .catch(() => { window.location.href = fallbackDriveUrl; });
-    }
-
     function formatDateToAZ(dateStr) {
       if (!dateStr) return '';
       if (dateStr.includes('.')) return dateStr;
@@ -812,6 +869,7 @@
       }
       if (btnElement) btnElement.classList.add('active');
 
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       loadAllData();
     }
 
@@ -873,13 +931,14 @@
       }
 
       filtered.forEach(item => {
-        const phoneDisplay = isAdmin ? (item.realPhone || item.phone) : item.phone;
+        const phoneDisplay = escapeHtml(isAdmin ? (item.realPhone || item.phone) : item.phone);
         const waText = encodeURIComponent(`Salam, "${item.title}" (${item.from}) elanı ilə bağlı müraciət etmək istəyirəm.`);
         const waLink = `https://wa.me/${ADMIN_PHONE}?text=${waText}`;
         const telLink = `tel:${ADMIN_PHONE}`;
 
-        const editBtn = `<button type="button" class="btn btn-orange" onclick="openEditModal('${item.id}')">✏️ Redaktə</button>`;
-        const deleteBtn = isAdmin ? `<button type="button" class="btn btn-red" onclick="deleteElan('${item.id}')">🗑️ Sil</button>` : '';
+        const safeId = escapeHtml(item.id);
+        const editBtn = `<button type="button" class="btn btn-orange" onclick="openEditModal('${safeId}')">✏️ Redaktə</button>`;
+        const deleteBtn = isAdmin ? `<button type="button" class="btn btn-red" onclick="deleteElan('${safeId}')">🗑️ Sil</button>` : '';
 
         let badgeClass = 'badge-blue';
         if (item.type === 'MAŞIN ELANI') badgeClass = 'badge-orange';
@@ -895,40 +954,40 @@
 
         let weightVolumeText = '';
         if (item.weight && item.volume) {
-          weightVolumeText = `⚖️ <span class="label">Çəki / Tutum:</span> ${item.weight} | 📦 ${item.volume}`;
+          weightVolumeText = `⚖️ <span class="label">Çəki / Tutum:</span> ${escapeHtml(item.weight)} | 📦 ${escapeHtml(item.volume)}`;
         } else if (item.weight) {
-          weightVolumeText = `⚖️ <span class="label">Çəki / Tutum:</span> ${item.weight}`;
+          weightVolumeText = `⚖️ <span class="label">Çəki / Tutum:</span> ${escapeHtml(item.weight)}`;
         } else if (item.volume) {
-          weightVolumeText = `📦 <span class="label">Həcm / Tutum:</span> ${item.volume}`;
+          weightVolumeText = `📦 <span class="label">Həcm / Tutum:</span> ${escapeHtml(item.volume)}`;
         }
 
         const formattedDate = formatDateToAZ(item.date);
         const docRow = isHR && (item.categoryDoc || item.to)
-          ? `<div class="info-row">🪪 <span class="label">Vəsiqə Kateqoriyası və Sənədlər:</span> ${item.categoryDoc || item.to}</div>`
+          ? `<div class="info-row">🪪 <span class="label">Vəsiqə Kateqoriyası və Sənədlər:</span> ${escapeHtml(item.categoryDoc || item.to)}</div>`
           : '';
-        const routeOrAddrText = isHR ? item.from : `${item.from} ➔ ${item.to}`;
+        const routeOrAddrText = isHR ? escapeHtml(item.from) : `${escapeHtml(item.from)} ➔ ${escapeHtml(item.to)}`;
 
         container.innerHTML += `
           <div class="card">
             <div class="card-header">
               <div class="badges">
-                <span class="${badgeClass}">📌 ${item.type}</span>
-                <span class="badge-green">${item.status || 'BAZADADIR'}</span>
+                <span class="${badgeClass}">📌 ${escapeHtml(item.type)}</span>
+                <span class="badge-green">${escapeHtml(item.status || 'BAZADADIR')}</span>
               </div>
-              ${item.time ? `<span class="time-stamp">🕒 ${item.time}</span>` : ''}
+              ${item.time ? `<span class="time-stamp">🕒 ${escapeHtml(item.time)}</span>` : ''}
             </div>
             <div class="card-body">
-              <div class="info-row">📋 <span class="label">${isHR ? 'Texnika / Vəzifə:' : 'Detay / Peşə / Yük:'}</span> ${item.title}</div>
+              <div class="info-row">📋 <span class="label">${isHR ? 'Texnika / Vəzifə:' : 'Detay / Peşə / Yük:'}</span> ${escapeHtml(item.title)}</div>
               ${docRow}
               <div class="info-row">📍 <span class="label">${addrLabel}</span> ${routeOrAddrText}</div>
               ${weightVolumeText ? `<div class="info-row">${weightVolumeText}</div>` : ''}
-              ${formattedDate ? `<div class="info-row">📅 <span class="label">Tarix:</span> ${formattedDate}</div>` : ''}
-              <div class="info-row">👤 <span class="label">Əlaqədar şəxs:</span> ${item.person} | 📞 <span class="phone-number">${phoneDisplay}</span></div>
-              ${item.note ? `<div class="info-row">📝 <span class="label">Qeyd:</span> ${item.note}</div>` : ''}
+              ${formattedDate ? `<div class="info-row">📅 <span class="label">Tarix:</span> ${escapeHtml(formattedDate)}</div>` : ''}
+              <div class="info-row">👤 <span class="label">Əlaqədar şəxs:</span> ${escapeHtml(item.person)} | 📞 <span class="phone-number">${phoneDisplay}</span></div>
+              ${item.note ? `<div class="info-row">📝 <span class="label">Qeyd:</span> ${escapeHtml(item.note)}</div>` : ''}
             </div>
             <div class="card-footer">
               <a href="${telLink}" class="btn btn-blue">📞 Zəng Et</a>
-              <a href="${waLink}" target="_blank" class="btn btn-green">💬 WhatsApp</a>
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-green">💬 WhatsApp</a>
               ${editBtn}
               ${deleteBtn}
             </div>
@@ -959,7 +1018,7 @@
       }
 
       container.innerHTML = matches.map(({ y, m }) => {
-        const phoneDisplay = isAdmin ? (m.realPhone || y.realPhone || m.phone) : (m.phone || y.phone);
+        const phoneDisplay = escapeHtml(isAdmin ? (m.realPhone || y.realPhone || m.phone) : (m.phone || y.phone));
         const waText = encodeURIComponent(`Salam, "${y.title}" yükü və "${m.title}" maşını üzrə əlaqə saxlayıram.`);
         return `
           <div class="card">
@@ -968,15 +1027,15 @@
               <span class="badge-green">100% UYĞUNLUQ</span>
             </div>
             <div class="card-body">
-              <div class="info-row">📍 <span class="label">Yük Marşrutu:</span> ${y.from} ➔ ${y.to}</div>
-              <div class="info-row">🚛 <span class="label">Maşın Marşrutu:</span> ${m.from} ➔ ${m.to}</div>
-              <div class="info-row">📦 <span class="label">Yük:</span> ${y.title} (${y.person})</div>
-              <div class="info-row">🚛 <span class="label">Maşın:</span> ${m.title} (${m.person})</div>
+              <div class="info-row">📍 <span class="label">Yük Marşrutu:</span> ${escapeHtml(y.from)} ➔ ${escapeHtml(y.to)}</div>
+              <div class="info-row">🚛 <span class="label">Maşın Marşrutu:</span> ${escapeHtml(m.from)} ➔ ${escapeHtml(m.to)}</div>
+              <div class="info-row">📦 <span class="label">Yük:</span> ${escapeHtml(y.title)} (${escapeHtml(y.person)})</div>
+              <div class="info-row">🚛 <span class="label">Maşın:</span> ${escapeHtml(m.title)} (${escapeHtml(m.person)})</div>
               <div class="info-row">📞 <span class="label">Əlaqə:</span> <span class="phone-number">${phoneDisplay}</span></div>
             </div>
             <div class="card-footer">
               <a href="tel:${ADMIN_PHONE}" class="btn btn-blue">📞 Zəng Et</a>
-              <a href="https://wa.me/${ADMIN_PHONE}?text=${waText}" target="_blank" class="btn btn-green">💬 WhatsApp</a>
+              <a href="https://wa.me/${ADMIN_PHONE}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-green">💬 WhatsApp</a>
             </div>
           </div>
         `;
