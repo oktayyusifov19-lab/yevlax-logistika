@@ -59,6 +59,7 @@
     }
     .nav-btn.nav-esas { background: #334155; color: #fff; }
     .nav-btn.nav-logistics { background: #1e3a8a; color: #fff; }
+    .nav-btn.nav-match { background: #253b80; color: #fff; }
     .nav-btn.nav-hr { background: #0d9488; color: #fff; }
     .nav-btn.active { transform: scale(1.05); box-shadow: 0 0 10px rgba(255,255,255,0.6); border: 2px solid #fff; }
     .nav-btn:hover { transform: translateY(-2px); }
@@ -202,14 +203,16 @@
       <button type="button" class="nav-btn nav-esas active" onclick="switchTab('esas', this)">🏠 Əsas</button>
     </div>
     <div class="nav-row">
-      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('yuk-yerlesdir', this)">📦 Yük</button>
-      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('masin-yerlesdir', this)">🚛 Maşın</button>
+      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('yuk-yerlesdir', this)">📦 Yük Elanı</button>
+      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('masin-yerlesdir', this)">🚛 Maşın Elanı</button>
       <button type="button" class="nav-btn nav-logistics" onclick="switchTab('elanlar-yuk', this)">📋 Yük və Maşın Elanları</button>
-      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('uygunluqlar-yuk', this)">🤝 Yük və Maşın Uyğunluğu</button>
     </div>
     <div class="nav-row">
-      <button type="button" class="nav-btn nav-hr" onclick="switchTab('driver-yerlesdir', this)">👨‍✈️ Sürücü</button>
-      <button type="button" class="nav-btn nav-hr" onclick="switchTab('operator-yerlesdir', this)">⚙️ Operator</button>
+      <button type="button" class="nav-btn nav-match" onclick="switchTab('uygunluqlar-yuk', this)">🤝 Yük və Maşın Uyğunluğu</button>
+    </div>
+    <div class="nav-row">
+      <button type="button" class="nav-btn nav-hr" onclick="switchTab('driver-yerlesdir', this)">👨‍✈️ Sürücü Elanı</button>
+      <button type="button" class="nav-btn nav-hr" onclick="switchTab('operator-yerlesdir', this)">⚙️ Operator Elanı</button>
       <button type="button" class="nav-btn nav-hr" onclick="switchTab('elanlar-vakansiya', this)">👷 İşçi Vakansiyaları</button>
     </div>
   </nav>
