@@ -54,7 +54,7 @@
     }
     nav {
       display: flex; flex-direction: column; align-items: center; gap: 8px;
-      background: var(--bg-color); padding: 10px 8px;
+      background: var(--bg-color); padding: 10px 8px 6px 8px;
     }
     .nav-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; width: 100%; }
     .nav-btn {
@@ -70,6 +70,46 @@
     .nav-btn.nav-vacancy { background: #0f766e; color: #fff; }
     .nav-btn.active { transform: scale(1.04); box-shadow: 0 0 10px rgba(255,255,255,0.6); border: 2px solid #fff; }
     .nav-btn:hover { transform: translateY(-1px); }
+
+    .red-alert-banner {
+      max-width: 650px;
+      margin: 6px auto 12px auto;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b91c1c 100%);
+      color: #ffffff;
+      border: 2px solid #fecaca;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+      line-height: 1.45;
+    }
+    .red-alert-banner-nav {
+      margin: 6px 10px 10px 10px;
+    }
+    .red-alert-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #fef08a;
+      margin-bottom: 4px;
+    }
+    .red-alert-text {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .red-alert-resp {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(254, 202, 202, 0.65);
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
     .container { max-width: 650px; margin: 0 auto 30px auto; padding: 0 10px; }
     .tab-content {
       display: none; background: #ffffff; color: #1e293b; padding: 18px 14px;
@@ -99,7 +139,7 @@
       color: #0f172a; margin-bottom: 4px; line-height: 1.3;
     }
     .form-subtitle {
-      text-align: center; font-size: 13px; color: #64748b; margin-bottom: 14px;
+      text-align: center; font-size: 13px; color: #64748b; margin-bottom: 12px;
     }
     .form-group { margin-bottom: 13px; }
     .form-group label {
@@ -186,7 +226,7 @@
     @media (max-width: 600px) {
       header { height: 21vh; min-height: 130px; }
       .admin-status { font-size: 11px; padding: 6px 10px; }
-      nav { padding: 8px 6px; gap: 6px; }
+      nav { padding: 8px 6px 4px 6px; gap: 6px; }
       .nav-btn { padding: 8px 10px; font-size: 11.5px; }
       .form-row { flex-direction: column; gap: 0; }
       .card-footer { width: 100%; }
@@ -218,6 +258,15 @@
     </div>
   </nav>
 
+  <!-- Düymələr sətirlərinin altında qırmızı təhlükəsizlik afişası -->
+  <div class="red-alert-banner red-alert-banner-nav" role="alert">
+    <div class="red-alert-title">🚨 QIRMIZI DİQQƏT! DƏLƏDUZLUQ XƏBƏRDARLIĞI</div>
+    <div class="red-alert-text">
+      İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin — bir sözlə, dələduzların toruna düşməyin.
+    </div>
+    <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+  </div>
+
   <div class="container">
     <div id="esas" class="tab-content active">
       <h2 class="main-title">YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</h2>
@@ -238,12 +287,27 @@
           <h4 style="margin:0 0 4px 0; font-size:14px;">YÜK, TEXNİKA VƏ KADR MƏRKƏZİ BİR ARADA!</h4>
           <p style="margin:0; color:#f59e0b; font-weight:bold; font-size:12px;">SİZİN İŞİNİZ, BİZİM MƏSULİYYƏTİMİZ!</p>
         </div>
+
+        <div class="red-alert-banner" role="alert">
+          <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+          <div class="red-alert-text">
+            İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+          </div>
+          <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        </div>
       </div>
     </div>
 
     <div id="yuk-yerlesdir" class="tab-content">
       <h2 class="form-title">📦 Yükünü Elan et</h2>
       <p class="form-subtitle">Yükünüz haqqında məlumatları daxil edərək uyğun maşın tapın</p>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+        <div class="red-alert-text">
+          İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
       <form id="form-yuk">
         <div class="form-group">
           <label>Ad soyad:</label>
@@ -285,7 +349,7 @@
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" inputmode="numeric" maxlength="4" placeholder="Məs: 1234" required>
+          <input type="text" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" placeholder="Məs: 1234" required>
         </div>
         <button type="submit" class="submit-btn btn-green-form">📦 Yükünü Elan et</button>
       </form>
@@ -294,6 +358,13 @@
     <div id="masin-yerlesdir" class="tab-content">
       <h2 class="form-title">🚛 Maşınını Elan et</h2>
       <p class="form-subtitle">Nəqliyyat vasitəniz haqqında məlumatları daxil edərək uyğun yük tapın</p>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+        <div class="red-alert-text">
+          İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
       <form id="form-masin">
         <div class="form-group">
           <label>Ad soyad:</label>
@@ -335,7 +406,7 @@
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz: <span class="pin-hint">(Elanın silinməsi və redaktəsi üçün)</span></label>
-          <input type="password" name="pin" inputmode="numeric" maxlength="4" placeholder="Məs: 1234" required>
+          <input type="text" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" placeholder="Məs: 1234" required>
         </div>
         <button type="submit" class="submit-btn btn-orange-form">🚛 Maşınını Elan et</button>
       </form>
@@ -344,6 +415,13 @@
     <div id="driver-yerlesdir" class="tab-content">
       <h2 class="form-title">👨‍✈️ Sürücü Elanı et</h2>
       <p class="form-subtitle">Özünüz haqqında məlumatları daxil edərək iş tapın</p>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+        <div class="red-alert-text">
+          İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
       <form id="form-driver">
         <div class="form-group">
           <label>Ad soyad:</label>
@@ -375,7 +453,7 @@
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" inputmode="numeric" maxlength="4" required>
+          <input type="text" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" required>
         </div>
         <button type="submit" class="submit-btn btn-driver-form">👨‍✈️ Sürücü Elanı et</button>
       </form>
@@ -384,6 +462,13 @@
     <div id="operator-yerlesdir" class="tab-content">
       <h2 class="form-title">⚙️ Operator Elanı et</h2>
       <p class="form-subtitle">Özünüz haqqında məlumatları daxil edərək iş tapın</p>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+        <div class="red-alert-text">
+          İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
       <form id="form-operator">
         <div class="form-group">
           <label>Ad soyad:</label>
@@ -415,45 +500,70 @@
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" inputmode="numeric" maxlength="4" required>
+          <input type="text" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" required>
         </div>
         <button type="submit" class="submit-btn btn-operator-form">⚙️ Operator Elanı et</button>
       </form>
     </div>
 
     <div id="elanlar-yuk" class="tab-content">
-      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:15px; text-align:center;">📋 Yük və Maşın Elanları</h2>
+      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center;">📋 Yük və Maşın Elanları</h2>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+        <div class="red-alert-text">
+          İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
       <div id="elanlar-yuk-container"></div>
     </div>
 
     <div id="elanlar-kadr" class="tab-content">
-      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:15px; text-align:center; color:#0d9488;">📋 Sürücü və Operator Elanları</h2>
+      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center; color:#0d9488;">📋 Sürücü və Operator Elanları</h2>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+        <div class="red-alert-text">
+          İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
       <div id="elanlar-kadr-container"></div>
     </div>
 
     <div id="vakansiya-yerlesdir" class="tab-content">
       <h2 class="form-title">👷 İşçi Vakansiyaları</h2>
       <p class="form-subtitle">Sürücü və ya operatora ehtiyacı olan qurum və şəxslər vakansiya yerləşdirsin</p>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+        <div class="red-alert-text">
+          İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
       <form id="form-vakansiya" style="margin-bottom:20px;">
         <div class="form-group">
           <label>Qurum / Şirkət və ya Şəxs adı:</label>
           <input type="text" name="person" placeholder="Məs: Yevlax Logistika MMC" required>
         </div>
         <div class="form-group">
-          <label>Tələb olunan Vəzifə / Texnika Növü:</label>
-          <input type="text" name="title" placeholder="Məs: Shacman sürücüsü / Ekskavator operatoru" required>
+          <label>Tələb olunan Vəzifə</label>
+          <input type="text" name="position" placeholder="Məs: Ağır yük maşını sürücüsü / Ekskavator operatoru" required>
         </div>
         <div class="form-group">
           <label>Tələb olunan Kateqoriya / Sənədlər:</label>
           <input type="text" name="categoryDoc" placeholder="Məs: CE kateqoriya, ən azı 3 il təcrübə">
         </div>
         <div class="form-group">
-          <label>İş yeri (rayon / şəhər):</label>
-          <input type="text" name="from" placeholder="Məs: Yevlax rayonu" required>
+          <label>İş təcrübəsi:</label>
+          <input type="text" name="note" placeholder="Məs: Ən azı 3 il iş təcrübəsi, əmək haqqı razılaşma ilə">
         </div>
         <div class="form-group">
-          <label>Əmək haqqı / Şərtlər və Qeyd:</label>
-          <input type="text" name="note" placeholder="Məs: Razılaşma yolu ilə, yemək şirkət tərəfindən">
+          <label>Texnika Növü:</label>
+          <input type="text" name="title" placeholder="Məs: Shacman, Kamaz, Ekskavator, Kran" required>
+        </div>
+        <div class="form-group">
+          <label>İş yeri Ünvanı (rayon / şəhər):</label>
+          <input type="text" name="from" placeholder="Məs: Yevlax rayonu / şəhəri" required>
         </div>
         <div class="form-group">
           <label>Əlaqə Nömrəsi:</label>
@@ -461,7 +571,7 @@
         </div>
         <div class="form-group">
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
-          <input type="password" name="pin" inputmode="numeric" maxlength="4" required>
+          <input type="text" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" required>
         </div>
         <button type="submit" class="submit-btn btn-green-form">👷 Vakansiyanı Paylaş</button>
       </form>
@@ -471,6 +581,13 @@
 
     <div id="uygunluqlar-yuk" class="tab-content">
       <h2 style="text-align:center; font-size:18px; margin-bottom:12px; color:#1e3a8a;">🤝 Yük və Maşın Uyğunluğu</h2>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">🚨 QIRMIZI DİQQƏT!</div>
+        <div class="red-alert-text">
+          İşə düzəltmək adı ilə pul ödənişi etməyin. Hər hansı məqsədlə sizdən pul tələb edilərsə, dərhal rədd edin. Heç kimin kartına pul göndərməyin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
       <div id="uygunluqlar-yuk-container"></div>
     </div>
   </div>
@@ -484,11 +601,11 @@
       <form id="form-edit-elan">
         <input type="hidden" id="edit-id">
         <div class="form-group">
-          <label>Əlaqədar şəxs / Qurum (Ad soyad):</label>
+          <label>Qurum / Şirkət və ya Şəxs adı (Ad soyad):</label>
           <input type="text" id="edit-person" required>
         </div>
         <div class="form-group">
-          <label>Vəzifə:</label>
+          <label>Vəzifə / Tələb olunan Vəzifə:</label>
           <input type="text" id="edit-position">
         </div>
         <div class="form-group">
@@ -497,11 +614,11 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Haradan / Ünvan:</label>
+            <label>Haradan / İş yeri Ünvanı:</label>
             <input type="text" id="edit-from" required>
           </div>
           <div class="form-group">
-            <label>Haraya / Sənəd:</label>
+            <label>Haraya / Kateqoriya və Sənədlər:</label>
             <input type="text" id="edit-to">
           </div>
         </div>
@@ -526,7 +643,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label>Təcrübə / Əlavə Qeyd:</label>
+          <label>İş təcrübəsi / Əlavə Qeyd:</label>
           <input type="text" id="edit-note">
         </div>
         <div class="modal-actions">
@@ -1009,12 +1126,14 @@
             ? 'Model / Markası:'
             : 'Texnika Növü:';
 
+        const posLabel = isVacancy ? 'Tələb olunan Vəzifə:' : 'Vəzifə:';
+
         const addrLabel = isDriver
           ? 'Sürücünün ünvanı rayon / şəhər:'
           : isOperator
             ? 'Operator ünvanı rayon / şəhər:'
             : isVacancy
-              ? 'İş yeri (rayon / şəhər):'
+              ? 'İş yeri Ünvanı (rayon / şəhər):'
               : 'Marşrut / Ünvan:';
 
         let weightVolumeText = '';
@@ -1028,13 +1147,19 @@
 
         const formattedDate = formatDateToAZ(item.date);
         const positionRow = item.position
-          ? `<div class="info-row">💼 <span class="label">Vəzifə:</span> ${escapeHtml(item.position)}</div>`
+          ? `<div class="info-row">💼 <span class="label">${posLabel}</span> ${escapeHtml(item.position)}</div>`
           : '';
         const docRow = isHR && (item.categoryDoc || item.to)
-          ? `<div class="info-row">🪪 <span class="label">Vəsiqə Kateqoriyası və Sənədlər:</span> ${escapeHtml(item.categoryDoc || item.to)}</div>`
+          ? `<div class="info-row">🪪 <span class="label">${isVacancy ? 'Tələb olunan Kateqoriya / Sənədlər:' : 'Vəsiqə Kateqoriyası və Sənədlər:'}</span> ${escapeHtml(item.categoryDoc || item.to)}</div>`
           : '';
         const routeOrAddrText = isHR ? escapeHtml(item.from) : `${escapeHtml(item.from)} ➔ ${escapeHtml(item.to)}`;
-        const noteLabel = isDriver ? 'Sürücülük Təcrübəsi və Qeyd:' : isOperator ? 'Təcrübə və Qeyd:' : 'Qeyd:';
+        const noteLabel = isVacancy
+          ? 'İş təcrübəsi:'
+          : isDriver
+            ? 'Sürücülük Təcrübəsi və Qeyd:'
+            : isOperator
+              ? 'Təcrübə və Qeyd:'
+              : 'Qeyd:';
 
         container.innerHTML += `
           <div class="card">
