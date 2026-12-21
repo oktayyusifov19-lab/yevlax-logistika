@@ -67,6 +67,7 @@
     .nav-btn.nav-logistics { background: #1e3a8a; color: #fff; }
     .nav-btn.nav-match { background: #253b80; color: #fff; }
     .nav-btn.nav-hr { background: #0d9488; color: #fff; }
+    .nav-btn.nav-vacancy { background: #0f766e; color: #fff; }
     .nav-btn.active { transform: scale(1.04); box-shadow: 0 0 10px rgba(255,255,255,0.6); border: 2px solid #fff; }
     .nav-btn:hover { transform: translateY(-1px); }
     .container { max-width: 650px; margin: 0 auto 30px auto; padding: 0 10px; }
@@ -105,23 +106,15 @@
       display: block; font-weight: 700; font-size: 13.5px;
       color: #0f172a; margin-bottom: 5px;
     }
-    .pin-label {
-      color: #c26a1a !important; font-weight: 700 !important;
-    }
-    .pin-hint {
-      font-weight: 500; font-size: 12px; color: #d97706;
-    }
+    .pin-label { color: #c26a1a !important; font-weight: 700 !important; }
+    .pin-hint { font-weight: 500; font-size: 12px; color: #d97706; }
     .form-group input, .form-group textarea, .form-group select {
       width: 100%; padding: 11px 12px; min-height: 44px; border: 1px solid #cbd5e1;
       border-radius: 10px; font-size: 15px; color: #0f172a; background: #ffffff;
       outline: none; transition: border-color 0.2s;
     }
-    .form-group input::placeholder, .form-group textarea::placeholder {
-      color: #9ca3af; font-size: 13px;
-    }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-      border-color: #2563eb;
-    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #9ca3af; font-size: 13px; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #2563eb; }
     .form-row { display: flex; gap: 10px; }
     .form-row .form-group { flex: 1; }
     .submit-btn {
@@ -145,6 +138,7 @@
     .badge-blue { background-color: #1e3a8a; color: white; font-size: 11px; font-weight: bold; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
     .badge-driver { background-color: #0d9488; color: white; font-size: 11px; font-weight: bold; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
     .badge-operator { background-color: #b45309; color: white; font-size: 11px; font-weight: bold; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
+    .badge-vacancy { background-color: #0f766e; color: white; font-size: 11px; font-weight: bold; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
     .badge-green {
       background-color: #d1e7dd; color: #0f5132; border: 1px solid #badbcc;
       font-size: 11px; font-weight: bold; padding: 2px 7px; border-radius: 10px;
@@ -211,17 +205,16 @@
       <button type="button" class="nav-btn nav-esas active" onclick="switchTab('esas', this)">🏠 Əsas</button>
     </div>
     <div class="nav-row">
-      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('yuk-yerlesdir', this)">📦 Yük Elanı</button>
-      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('masin-yerlesdir', this)">🚛 Maşın Elanı</button>
+      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('yuk-yerlesdir', this)">📦 Yükünü Elan et</button>
+      <button type="button" class="nav-btn nav-logistics" onclick="switchTab('masin-yerlesdir', this)">🚛 Maşınını Elan et</button>
       <button type="button" class="nav-btn nav-logistics" onclick="switchTab('elanlar-yuk', this)">📋 Yük və Maşın Elanları</button>
-    </div>
-    <div class="nav-row">
       <button type="button" class="nav-btn nav-match" onclick="switchTab('uygunluqlar-yuk', this)">🤝 Yük və Maşın Uyğunluğu</button>
     </div>
     <div class="nav-row">
-      <button type="button" class="nav-btn nav-hr" onclick="switchTab('driver-yerlesdir', this)">👨‍✈️ Sürücü Elanı</button>
-      <button type="button" class="nav-btn nav-hr" onclick="switchTab('operator-yerlesdir', this)">⚙️ Operator Elanı</button>
-      <button type="button" class="nav-btn nav-hr" onclick="switchTab('elanlar-vakansiya', this)">👷 İşçi Vakansiyaları</button>
+      <button type="button" class="nav-btn nav-hr" onclick="switchTab('driver-yerlesdir', this)">👨‍✈️ Sürücü Elanı et</button>
+      <button type="button" class="nav-btn nav-hr" onclick="switchTab('operator-yerlesdir', this)">⚙️ Operator Elanı et</button>
+      <button type="button" class="nav-btn nav-hr" onclick="switchTab('elanlar-kadr', this)">📋 Sürücü və Operator Elanları</button>
+      <button type="button" class="nav-btn nav-vacancy" onclick="switchTab('vakansiya-yerlesdir', this)">👷 İşçi Vakansiyaları</button>
     </div>
   </nav>
 
@@ -249,11 +242,11 @@
     </div>
 
     <div id="yuk-yerlesdir" class="tab-content">
-      <h2 class="form-title">📦 Yük Elanı Yerləşdir</h2>
-      <p class="form-subtitle">&nbsp;</p>
+      <h2 class="form-title">📦 Yükünü Elan et</h2>
+      <p class="form-subtitle">Yükünüz haqqında məlumatları daxil edərək uyğun maşın tapın</p>
       <form id="form-yuk">
         <div class="form-group">
-          <label>Ad və Soyad:</label>
+          <label>Ad soyad:</label>
           <input type="text" name="person" required>
         </div>
         <div class="form-group">
@@ -265,7 +258,7 @@
           <input type="text" name="to" placeholder="Məs: Gəncə, Şəki..." required>
         </div>
         <div class="form-group">
-          <label>Yükün növü / Təsviri:</label>
+          <label>Yükün növü:</label>
           <input type="text" name="title" placeholder="Məs: Tikinti materialları, mebel..." required>
         </div>
         <div class="form-row">
@@ -294,16 +287,16 @@
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
           <input type="password" name="pin" inputmode="numeric" maxlength="4" placeholder="Məs: 1234" required>
         </div>
-        <button type="submit" class="submit-btn btn-green-form">📦 Yükün növünü Elan Et</button>
+        <button type="submit" class="submit-btn btn-green-form">📦 Yükünü Elan et</button>
       </form>
     </div>
 
     <div id="masin-yerlesdir" class="tab-content">
-      <h2 class="form-title">🚛 Maşın Elanı Yerləşdir</h2>
-      <p class="form-subtitle">Məlumatları daxil edərək elanınızı paylaşın</p>
+      <h2 class="form-title">🚛 Maşınını Elan et</h2>
+      <p class="form-subtitle">Nəqliyyat vasitəniz haqqında məlumatları daxil edərək uyğun yük tapın</p>
       <form id="form-masin">
         <div class="form-group">
-          <label>Ad və Soyad:</label>
+          <label>Ad soyad:</label>
           <input type="text" name="person" required>
         </div>
         <div class="form-group">
@@ -315,7 +308,7 @@
           <input type="text" name="to" placeholder="Məs: Gəncə, Şəki, Rayonlar..." required>
         </div>
         <div class="form-group">
-          <label>Növü / Modeli / Markası:</label>
+          <label>Model / Markası:</label>
           <input type="text" name="title" placeholder="Məs: Kamaz, Shacman, Mercedes Actros, Evakuator..." required>
         </div>
         <div class="form-row">
@@ -344,21 +337,21 @@
           <label class="pin-label">4 Rəqəmli PIN Kodunuz: <span class="pin-hint">(Elanın silinməsi və redaktəsi üçün)</span></label>
           <input type="password" name="pin" inputmode="numeric" maxlength="4" placeholder="Məs: 1234" required>
         </div>
-        <button type="submit" class="submit-btn btn-orange-form">🚛 Maşını Elan Et</button>
+        <button type="submit" class="submit-btn btn-orange-form">🚛 Maşınını Elan et</button>
       </form>
     </div>
 
     <div id="driver-yerlesdir" class="tab-content">
-      <h2 class="form-title">👨‍✈️ Sürücü Vakansiyası / İş Axtarış Elanı</h2>
-      <p class="form-subtitle">&nbsp;</p>
+      <h2 class="form-title">👨‍✈️ Sürücü Elanı et</h2>
+      <p class="form-subtitle">Özünüz haqqında məlumatları daxil edərək iş tapın</p>
       <form id="form-driver">
         <div class="form-group">
-          <label>Ad və Soyad:</label>
+          <label>Ad soyad:</label>
           <input type="text" name="person" required>
         </div>
         <div class="form-group">
-          <label>Texnika və Vəzifə Növü:</label>
-          <input type="text" name="title" placeholder="Məs: Kamaz, Shacman, Avtobus, TIR sürücüsü" required>
+          <label>Vəzifə:</label>
+          <input type="text" name="position" placeholder="Məs: Ağır yük maşını sürücüsü" required>
         </div>
         <div class="form-group">
           <label>Vəsiqə Kateqoriyası və Sənədlər:</label>
@@ -367,6 +360,10 @@
         <div class="form-group">
           <label>Sürücülük Təcrübəsi və Qeyd:</label>
           <input type="text" name="note" placeholder="Məs: Ağır yük maşınlarında 10 il staj, beynəlxalq təcrübə">
+        </div>
+        <div class="form-group">
+          <label>Texnika Növü:</label>
+          <input type="text" name="title" placeholder="Məs: Kamaz, Shacman, Avtobus, TIR" required>
         </div>
         <div class="form-group">
           <label>Sürücünün ünvanı rayon / şəhər:</label>
@@ -380,33 +377,37 @@
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
           <input type="password" name="pin" inputmode="numeric" maxlength="4" required>
         </div>
-        <button type="submit" class="submit-btn btn-driver-form">👨‍✈️ Sürücü Elanını Yerləşdir</button>
+        <button type="submit" class="submit-btn btn-driver-form">👨‍✈️ Sürücü Elanı et</button>
       </form>
     </div>
 
     <div id="operator-yerlesdir" class="tab-content">
-      <h2 class="form-title">⚙️ Operator Vakansiyası / İş Axtarış Elanı</h2>
-      <p class="form-subtitle">&nbsp;</p>
+      <h2 class="form-title">⚙️ Operator Elanı et</h2>
+      <p class="form-subtitle">Özünüz haqqında məlumatları daxil edərək iş tapın</p>
       <form id="form-operator">
         <div class="form-group">
-          <label>Ad və Soyad:</label>
+          <label>Ad soyad:</label>
           <input type="text" name="person" required>
         </div>
         <div class="form-group">
-          <label>Texnika / Vəzifə Növü:</label>
-          <input type="text" name="title" placeholder="Məs: Ekskavator, Kran, Manikulyator operatoru" required>
+          <label>Vəzifə:</label>
+          <input type="text" name="position" placeholder="Məs: Ekskavator / Kran operatoru" required>
         </div>
         <div class="form-group">
           <label>Vəsiqə Kateqoriyası və Sənədlər:</label>
           <input type="text" name="categoryDoc" placeholder="Məs: Traktor/Texnika vəsiqəsi, C/CE, Sertifikat" required>
         </div>
         <div class="form-group">
-          <label>Operatorun ünvanı rayon / şəhər:</label>
-          <input type="text" name="from" placeholder="Məs: Yevlax rayon / şəhər, Gəncə şəhər..." required>
+          <label>Sürücülük Təcrübəsi və Qeyd:</label>
+          <input type="text" name="note" placeholder="Məs: 5 il təcrübə, 8 tonluq kran/manipulyator">
         </div>
         <div class="form-group">
-          <label>İş Təcrübəsi və Qeyd:</label>
-          <input type="text" name="note" placeholder="Məs: 5 il təcrübə, 8 tonluq kran/manipulyator">
+          <label>Texnika Növü:</label>
+          <input type="text" name="title" placeholder="Məs: Ekskavator, Kran, Manipulyator" required>
+        </div>
+        <div class="form-group">
+          <label>Operator ünvanı rayon / şəhər:</label>
+          <input type="text" name="from" placeholder="Məs: Yevlax rayon / şəhər, Gəncə şəhər..." required>
         </div>
         <div class="form-group">
           <label>Əlaqə Nömrəsi:</label>
@@ -416,17 +417,55 @@
           <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
           <input type="password" name="pin" inputmode="numeric" maxlength="4" required>
         </div>
-        <button type="submit" class="submit-btn btn-operator-form">⚙️ Operator Elanını Yerləşdir</button>
+        <button type="submit" class="submit-btn btn-operator-form">⚙️ Operator Elanı et</button>
       </form>
     </div>
 
     <div id="elanlar-yuk" class="tab-content">
-      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:15px; text-align:center;">📋 Aktiv Yük və Maşın Elanları</h2>
+      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:15px; text-align:center;">📋 Yük və Maşın Elanları</h2>
       <div id="elanlar-yuk-container"></div>
     </div>
 
-    <div id="elanlar-vakansiya" class="tab-content">
-      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:15px; text-align:center; color:#0d9488;">👷 Aktiv Sürücü və Operator Vakansiyaları</h2>
+    <div id="elanlar-kadr" class="tab-content">
+      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:15px; text-align:center; color:#0d9488;">📋 Sürücü və Operator Elanları</h2>
+      <div id="elanlar-kadr-container"></div>
+    </div>
+
+    <div id="vakansiya-yerlesdir" class="tab-content">
+      <h2 class="form-title">👷 İşçi Vakansiyaları</h2>
+      <p class="form-subtitle">Sürücü və ya operatora ehtiyacı olan qurum və şəxslər vakansiya yerləşdirsin</p>
+      <form id="form-vakansiya" style="margin-bottom:20px;">
+        <div class="form-group">
+          <label>Qurum / Şirkət və ya Şəxs adı:</label>
+          <input type="text" name="person" placeholder="Məs: Yevlax Logistika MMC" required>
+        </div>
+        <div class="form-group">
+          <label>Tələb olunan Vəzifə / Texnika Növü:</label>
+          <input type="text" name="title" placeholder="Məs: Shacman sürücüsü / Ekskavator operatoru" required>
+        </div>
+        <div class="form-group">
+          <label>Tələb olunan Kateqoriya / Sənədlər:</label>
+          <input type="text" name="categoryDoc" placeholder="Məs: CE kateqoriya, ən azı 3 il təcrübə">
+        </div>
+        <div class="form-group">
+          <label>İş yeri (rayon / şəhər):</label>
+          <input type="text" name="from" placeholder="Məs: Yevlax rayonu" required>
+        </div>
+        <div class="form-group">
+          <label>Əmək haqqı / Şərtlər və Qeyd:</label>
+          <input type="text" name="note" placeholder="Məs: Razılaşma yolu ilə, yemək şirkət tərəfindən">
+        </div>
+        <div class="form-group">
+          <label>Əlaqə Nömrəsi:</label>
+          <input type="tel" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label class="pin-label">4 Rəqəmli PIN Kodunuz:</label>
+          <input type="password" name="pin" inputmode="numeric" maxlength="4" required>
+        </div>
+        <button type="submit" class="submit-btn btn-green-form">👷 Vakansiyanı Paylaş</button>
+      </form>
+      <h3 style="font-size:16px; font-weight:800; margin:15px 0 10px 0; color:#0f172a; text-align:center;">Aktiv Vakansiyalar</h3>
       <div id="elanlar-vakansiya-container"></div>
     </div>
 
@@ -445,11 +484,15 @@
       <form id="form-edit-elan">
         <input type="hidden" id="edit-id">
         <div class="form-group">
-          <label>Əlaqədar şəxs (Ad və Soyad):</label>
+          <label>Əlaqədar şəxs / Qurum (Ad soyad):</label>
           <input type="text" id="edit-person" required>
         </div>
         <div class="form-group">
-          <label>Yükün növü / Model / Texnika:</label>
+          <label>Vəzifə:</label>
+          <input type="text" id="edit-position">
+        </div>
+        <div class="form-group">
+          <label>Yükün növü / Model / Texnika Növü:</label>
           <input type="text" id="edit-title" required>
         </div>
         <div class="form-row">
@@ -483,7 +526,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label>Əlavə Qeyd:</label>
+          <label>Təcrübə / Əlavə Qeyd:</label>
           <input type="text" id="edit-note">
         </div>
         <div class="modal-actions">
@@ -636,6 +679,7 @@
         type: row.category || 'YÜK ELANI',
         status: 'BAZADADIR',
         time: extra.time || '',
+        position: extra.position || '',
         title: row.title || '',
         from: fromVal,
         to: toVal,
@@ -695,6 +739,7 @@
           phone: dataPayload.realPhone,
           notes: JSON.stringify({
             person: dataPayload.person,
+            position: dataPayload.position || '',
             from: dataPayload.from,
             to: dataPayload.to || '',
             categoryDoc: dataPayload.categoryDoc || '',
@@ -733,6 +778,7 @@
           phone: dataPayload.realPhone,
           notes: JSON.stringify({
             person: dataPayload.person,
+            position: dataPayload.position || '',
             from: dataPayload.from,
             to: dataPayload.to || '',
             categoryDoc: dataPayload.categoryDoc || dataPayload.to || '',
@@ -790,6 +836,7 @@
 
       document.getElementById('edit-id').value = item.id;
       document.getElementById('edit-person').value = item.person || '';
+      document.getElementById('edit-position').value = item.position || '';
       document.getElementById('edit-title').value = item.title || '';
       document.getElementById('edit-from').value = item.from || '';
       document.getElementById('edit-to').value = item.to || item.categoryDoc || '';
@@ -815,6 +862,7 @@
       const updated = {
         ...existing,
         person: document.getElementById('edit-person').value.trim(),
+        position: document.getElementById('edit-position').value.trim(),
         title: document.getElementById('edit-title').value.trim(),
         from: document.getElementById('edit-from').value.trim(),
         to: document.getElementById('edit-to').value.trim(),
@@ -863,7 +911,8 @@
           'uygunluqlar-yuk': 4,
           'driver-yerlesdir': 5,
           'operator-yerlesdir': 6,
-          'elanlar-vakansiya': 7
+          'elanlar-kadr': 7,
+          'vakansiya-yerlesdir': 8
         };
         if (tabMap[tabId] !== undefined) btnElement = navBtns[tabMap[tabId]];
       }
@@ -886,6 +935,7 @@
         status: 'BAZADADIR',
         time: getNowTimeAZ(),
         person: (fd.get('person') || '').trim(),
+        position: (fd.get('position') || '').trim(),
         title: (fd.get('title') || '').trim(),
         from: fromVal,
         to: toVal,
@@ -910,12 +960,14 @@
 
     document.getElementById('form-yuk').addEventListener('submit', (e) => handleFormSubmit(e, 'YÜK ELANI', 'elanlar-yuk'));
     document.getElementById('form-masin').addEventListener('submit', (e) => handleFormSubmit(e, 'MAŞIN ELANI', 'elanlar-yuk'));
-    document.getElementById('form-driver').addEventListener('submit', (e) => handleFormSubmit(e, 'SÜRÜCÜ VAKANSİYASI', 'elanlar-vakansiya'));
-    document.getElementById('form-operator').addEventListener('submit', (e) => handleFormSubmit(e, 'OPERATOR VAKANSİYASI', 'elanlar-vakansiya'));
+    document.getElementById('form-driver').addEventListener('submit', (e) => handleFormSubmit(e, 'SÜRÜCÜ ELANI', 'elanlar-kadr'));
+    document.getElementById('form-operator').addEventListener('submit', (e) => handleFormSubmit(e, 'OPERATOR ELANI', 'elanlar-kadr'));
+    document.getElementById('form-vakansiya').addEventListener('submit', (e) => handleFormSubmit(e, 'İŞÇİ VAKANSİYASI', 'vakansiya-yerlesdir'));
 
     function renderAllViews() {
       renderElanlarSection('elanlar-yuk-container', ['YÜK ELANI', 'MAŞIN ELANI']);
-      renderElanlarSection('elanlar-vakansiya-container', ['SÜRÜCÜ VAKANSİYASI', 'OPERATOR VAKANSİYASI']);
+      renderElanlarSection('elanlar-kadr-container', ['SÜRÜCÜ ELANI', 'OPERATOR ELANI', 'SÜRÜCÜ VAKANSİYASI', 'OPERATOR VAKANSİYASI']);
+      renderElanlarSection('elanlar-vakansiya-container', ['İŞÇİ VAKANSİYASI']);
       renderYukUygunluqlar();
     }
 
@@ -942,21 +994,28 @@
 
         let badgeClass = 'badge-blue';
         if (item.type === 'MAŞIN ELANI') badgeClass = 'badge-orange';
-        if (item.type === 'SÜRÜCÜ VAKANSİYASI') badgeClass = 'badge-driver';
-        if (item.type === 'OPERATOR VAKANSİYASI') badgeClass = 'badge-operator';
+        if (item.type === 'SÜRÜCÜ ELANI' || item.type === 'SÜRÜCÜ VAKANSİYASI') badgeClass = 'badge-driver';
+        if (item.type === 'OPERATOR ELANI' || item.type === 'OPERATOR VAKANSİYASI') badgeClass = 'badge-operator';
+        if (item.type === 'İŞÇİ VAKANSİYASI') badgeClass = 'badge-vacancy';
 
-        const isHR = item.type === 'SÜRÜCÜ VAKANSİYASI' || item.type === 'OPERATOR VAKANSİYASI';
+        const isDriver = item.type === 'SÜRÜCÜ ELANI' || item.type === 'SÜRÜCÜ VAKANSİYASI';
+        const isOperator = item.type === 'OPERATOR ELANI' || item.type === 'OPERATOR VAKANSİYASI';
+        const isVacancy = item.type === 'İŞÇİ VAKANSİYASI';
+        const isHR = isDriver || isOperator || isVacancy;
+
         const itemLabel = item.type === 'YÜK ELANI'
           ? 'Yükün növü:'
           : item.type === 'MAŞIN ELANI'
             ? 'Model / Markası:'
-            : 'Texnika / Vəzifə:';
+            : 'Texnika Növü:';
 
-        const addrLabel = item.type === 'SÜRÜCÜ VAKANSİYASI'
+        const addrLabel = isDriver
           ? 'Sürücünün ünvanı rayon / şəhər:'
-          : item.type === 'OPERATOR VAKANSİYASI'
-            ? 'Operatorun ünvanı rayon / şəhər:'
-            : 'Marşrut / Ünvan:';
+          : isOperator
+            ? 'Operator ünvanı rayon / şəhər:'
+            : isVacancy
+              ? 'İş yeri (rayon / şəhər):'
+              : 'Marşrut / Ünvan:';
 
         let weightVolumeText = '';
         if (item.weight && item.volume) {
@@ -968,10 +1027,14 @@
         }
 
         const formattedDate = formatDateToAZ(item.date);
+        const positionRow = item.position
+          ? `<div class="info-row">💼 <span class="label">Vəzifə:</span> ${escapeHtml(item.position)}</div>`
+          : '';
         const docRow = isHR && (item.categoryDoc || item.to)
           ? `<div class="info-row">🪪 <span class="label">Vəsiqə Kateqoriyası və Sənədlər:</span> ${escapeHtml(item.categoryDoc || item.to)}</div>`
           : '';
         const routeOrAddrText = isHR ? escapeHtml(item.from) : `${escapeHtml(item.from)} ➔ ${escapeHtml(item.to)}`;
+        const noteLabel = isDriver ? 'Sürücülük Təcrübəsi və Qeyd:' : isOperator ? 'Təcrübə və Qeyd:' : 'Qeyd:';
 
         container.innerHTML += `
           <div class="card">
@@ -983,13 +1046,14 @@
               ${item.time ? `<span class="time-stamp">🕒 ${escapeHtml(item.time)}</span>` : ''}
             </div>
             <div class="card-body">
+              ${positionRow}
               <div class="info-row">📋 <span class="label">${itemLabel}</span> ${escapeHtml(item.title)}</div>
               ${docRow}
               <div class="info-row">📍 <span class="label">${addrLabel}</span> ${routeOrAddrText}</div>
               ${weightVolumeText ? `<div class="info-row">${weightVolumeText}</div>` : ''}
               ${formattedDate ? `<div class="info-row">📅 <span class="label">Tarix:</span> ${escapeHtml(formattedDate)}</div>` : ''}
-              <div class="info-row">👤 <span class="label">Əlaqədar şəxs:</span> ${escapeHtml(item.person)} | 📞 <span class="phone-number">${phoneDisplay}</span></div>
-              ${item.note ? `<div class="info-row">📝 <span class="label">Qeyd:</span> ${escapeHtml(item.note)}</div>` : ''}
+              <div class="info-row">👤 <span class="label">${isVacancy ? 'Qurum / Şəxs:' : 'Ad soyad:'}</span> ${escapeHtml(item.person)} | 📞 <span class="phone-number">${phoneDisplay}</span></div>
+              ${item.note ? `<div class="info-row">📝 <span class="label">${noteLabel}</span> ${escapeHtml(item.note)}</div>` : ''}
             </div>
             <div class="card-footer">
               <a href="${telLink}" class="btn btn-blue">📞 Zəng Et</a>
