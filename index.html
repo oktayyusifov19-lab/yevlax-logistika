@@ -570,7 +570,7 @@
           <input type="text" name="title" placeholder="Məs: Shacman, Kamaz, Ekskavator, Kran" required>
         </div>
         <div class="form-group">
-          <label>İş yeri Ünvanı (rayon / şəhər):</label>
+          <label>İş yerinin Ünvanı (rayon / şəhər):</label>
           <input type="text" name="from" placeholder="Məs: Yevlax rayonu / şəhəri" required>
         </div>
         <div class="form-group">
@@ -638,6 +638,37 @@
           <div class="form-group">
             <label>7. Əlaqə Nömrəsi:</label>
             <input type="tel" id="edit-hr-phone">
+          </div>
+        </div>
+
+        <div id="edit-vac-fields" style="display:none;">
+          <div class="form-group">
+            <label>1. Qurum / Şirkət və ya Şəxs adı:</label>
+            <input type="text" id="edit-vac-person">
+          </div>
+          <div class="form-group">
+            <label>2. Tələb olunan Vəzifə</label>
+            <input type="text" id="edit-vac-position">
+          </div>
+          <div class="form-group">
+            <label>3. Tələb olunan Kateqoriya / Sənədlər:</label>
+            <input type="text" id="edit-vac-doc">
+          </div>
+          <div class="form-group">
+            <label>4. İş təcrübəsi:</label>
+            <input type="text" id="edit-vac-note">
+          </div>
+          <div class="form-group">
+            <label>5. Texnika Növü:</label>
+            <input type="text" id="edit-vac-title">
+          </div>
+          <div class="form-group">
+            <label>6. İş yerinin Ünvanı (rayon / şəhər):</label>
+            <input type="text" id="edit-vac-from">
+          </div>
+          <div class="form-group">
+            <label>7. Əlaqə Nömrəsi:</label>
+            <input type="tel" id="edit-vac-phone">
           </div>
         </div>
 
@@ -1012,19 +1043,43 @@
         }
       }
 
+      const isVacancy = item.type === 'İŞÇİ VAKANSİYASI';
       const isDriver = item.type === 'SÜRÜCÜ ELANI' || item.type === 'SÜRÜCÜ VAKANSİYASI';
       const isOperator = item.type === 'OPERATOR ELANI' || item.type === 'OPERATOR VAKANSİYASI';
-      const isHR = isDriver || isOperator;
+      const isHR = !isVacancy && (isDriver || isOperator);
 
       document.getElementById('edit-id').value = item.id;
       document.getElementById('edit-type').value = item.type;
 
       const hrBox = document.getElementById('edit-hr-fields');
+      const vacBox = document.getElementById('edit-vac-fields');
       const genBox = document.getElementById('edit-general-fields');
       const modalTitle = document.getElementById('edit-modal-title');
 
-      if (isHR) {
+      document.querySelectorAll('#editModal input:not([type="hidden"])').forEach(el => el.required = false);
+
+      if (isVacancy) {
+        hrBox.style.display = 'none';
+        vacBox.style.display = 'block';
+        genBox.style.display = 'none';
+        modalTitle.textContent = '✏️ 👷 İşçi Vakansiyasını Redaktə Et';
+
+        document.getElementById('edit-vac-person').value = item.person || '';
+        document.getElementById('edit-vac-position').value = item.position || '';
+        document.getElementById('edit-vac-doc').value = item.categoryDoc || item.to || '';
+        document.getElementById('edit-vac-note').value = item.note || '';
+        document.getElementById('edit-vac-title').value = item.title || '';
+        document.getElementById('edit-vac-from').value = item.from || '';
+        document.getElementById('edit-vac-phone').value = item.realPhone || item.phone || '';
+
+        document.getElementById('edit-vac-person').required = true;
+        document.getElementById('edit-vac-position').required = true;
+        document.getElementById('edit-vac-title').required = true;
+        document.getElementById('edit-vac-from').required = true;
+        document.getElementById('edit-vac-phone').required = true;
+      } else if (isHR) {
         hrBox.style.display = 'block';
+        vacBox.style.display = 'none';
         genBox.style.display = 'none';
 
         modalTitle.textContent = isDriver
@@ -1042,13 +1097,13 @@
         document.getElementById('edit-hr-from').value = item.from || '';
         document.getElementById('edit-hr-phone').value = item.realPhone || item.phone || '';
 
-        document.querySelectorAll('#edit-general-fields input').forEach(el => el.required = false);
         document.getElementById('edit-hr-person').required = true;
         document.getElementById('edit-hr-title').required = true;
         document.getElementById('edit-hr-from').required = true;
         document.getElementById('edit-hr-phone').required = true;
       } else {
         hrBox.style.display = 'none';
+        vacBox.style.display = 'none';
         genBox.style.display = 'block';
         modalTitle.textContent = '✏️ Elanı Redaktə Et';
 
@@ -1063,7 +1118,6 @@
         document.getElementById('edit-phone').value = item.realPhone || item.phone || '';
         document.getElementById('edit-note').value = item.note || '';
 
-        document.querySelectorAll('#edit-hr-fields input').forEach(el => el.required = false);
         document.getElementById('edit-person').required = true;
         document.getElementById('edit-title').required = true;
         document.getElementById('edit-from').required = true;
@@ -1073,9 +1127,11 @@
       document.getElementById('editModal').classList.add('active');
 
       setTimeout(() => {
-        const activeBox = isHR
-          ? document.getElementById('edit-hr-fields')
-          : document.getElementById('edit-general-fields');
+        const activeBox = isVacancy
+          ? vacBox
+          : isHR
+            ? hrBox
+            : genBox;
         const firstInput = activeBox?.querySelector('input:not([type="hidden"])');
         if (firstInput) {
           firstInput.removeAttribute('readonly');
@@ -1095,12 +1151,26 @@
       const existing = sampleData.find(x => String(x.id) === String(id));
       if (!existing) return;
 
+      const isVacancy = existing.type === 'İŞÇİ VAKANSİYASI';
       const isDriver = existing.type === 'SÜRÜCÜ ELANI' || existing.type === 'SÜRÜCÜ VAKANSİYASI';
       const isOperator = existing.type === 'OPERATOR ELANI' || existing.type === 'OPERATOR VAKANSİYASI';
-      const isHR = isDriver || isOperator;
+      const isHR = !isVacancy && (isDriver || isOperator);
 
       let updated;
-      if (isHR) {
+      if (isVacancy) {
+        const docVal = document.getElementById('edit-vac-doc').value.trim();
+        updated = {
+          ...existing,
+          person: document.getElementById('edit-vac-person').value.trim(),
+          position: document.getElementById('edit-vac-position').value.trim(),
+          categoryDoc: docVal,
+          to: docVal,
+          note: document.getElementById('edit-vac-note').value.trim(),
+          title: document.getElementById('edit-vac-title').value.trim(),
+          from: document.getElementById('edit-vac-from').value.trim(),
+          realPhone: document.getElementById('edit-vac-phone').value.trim()
+        };
+      } else if (isHR) {
         const docVal = document.getElementById('edit-hr-doc').value.trim();
         updated = {
           ...existing,
@@ -1272,7 +1342,7 @@
           : isOperator
             ? 'Operator ünvanı rayon / şəhər:'
             : isVacancy
-              ? 'İş yeri Ünvanı (rayon / şəhər):'
+              ? 'İş yerinin Ünvanı (rayon / şəhər):'
               : 'Marşrut / Ünvan:';
 
         let weightVolumeText = '';
