@@ -201,13 +201,24 @@
 
     .modal-overlay {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
-      z-index: 9999; align-items: center; justify-content: center; padding: 12px;
+      z-index: 100000; align-items: center; justify-content: center; padding: 12px;
+      touch-action: manipulation; -webkit-overflow-scrolling: touch;
     }
     .modal-overlay.active { display: flex; }
     .modal-box {
       background: #ffffff; color: #1e293b; width: 100%; max-width: 520px;
       max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 18px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      pointer-events: auto; -webkit-overflow-scrolling: touch;
+    }
+    .modal-box,
+    .modal-box input,
+    .modal-box textarea,
+    .modal-box select {
+      pointer-events: auto;
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: manipulation;
     }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -256,7 +267,6 @@
     </div>
   </nav>
 
-  <!-- İKİ sıra elan və vakansiya düymələrinin tam altında, mərkəzdə qırmızı afişa -->
   <div class="red-alert-banner red-alert-banner-nav" role="alert">
     <div class="red-alert-title">Diqqət!</div>
     <div class="red-alert-text">
@@ -593,57 +603,93 @@
   <div id="editModal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
-        <span class="modal-title">✏️ Elanı Redaktə Et</span>
+        <span class="modal-title" id="edit-modal-title">✏️ Elanı Redaktə Et</span>
         <button type="button" class="modal-close" onclick="closeEditModal()">✕</button>
       </div>
       <form id="form-edit-elan">
         <input type="hidden" id="edit-id">
-        <div class="form-group">
-          <label>Qurum / Şirkət və ya Şəxs adı (Ad soyad):</label>
-          <input type="text" id="edit-person" required>
-        </div>
-        <div class="form-group">
-          <label>Vəzifə / Tələb olunan Vəzifə:</label>
-          <input type="text" id="edit-position">
-        </div>
-        <div class="form-group">
-          <label>Yükün növü / Model / Texnika Növü:</label>
-          <input type="text" id="edit-title" required>
-        </div>
-        <div class="form-row">
+        <input type="hidden" id="edit-type">
+
+        <div id="edit-hr-fields" style="display:none;">
           <div class="form-group">
-            <label>Haradan / İş yeri Ünvanı:</label>
-            <input type="text" id="edit-from" required>
+            <label>1. Ad soyad:</label>
+            <input type="text" id="edit-hr-person">
           </div>
           <div class="form-group">
-            <label>Haraya / Kateqoriya və Sənədlər:</label>
-            <input type="text" id="edit-to">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Çəki / Tutum:</label>
-            <input type="text" id="edit-weight">
+            <label>2. Vəzifə:</label>
+            <input type="text" id="edit-hr-position">
           </div>
           <div class="form-group">
-            <label>Həcm / Tutum:</label>
-            <input type="text" id="edit-volume">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Tarix:</label>
-            <input type="date" id="edit-date">
+            <label id="edit-hr-doc-label">3. Vəsiqə Kateqoriyası və Sənədlər:</label>
+            <input type="text" id="edit-hr-doc">
           </div>
           <div class="form-group">
-            <label>Əlaqə Nömrəsi:</label>
-            <input type="tel" id="edit-phone" required>
+            <label>4. Sürücülük Təcrübəsi və Qeyd:</label>
+            <input type="text" id="edit-hr-note">
+          </div>
+          <div class="form-group">
+            <label>5. Texnika Növü:</label>
+            <input type="text" id="edit-hr-title">
+          </div>
+          <div class="form-group">
+            <label id="edit-hr-addr-label">6. Sürücünün ünvanı rayon / şəhər:</label>
+            <input type="text" id="edit-hr-from">
+          </div>
+          <div class="form-group">
+            <label>7. Əlaqə Nömrəsi:</label>
+            <input type="tel" id="edit-hr-phone">
           </div>
         </div>
-        <div class="form-group">
-          <label>İş təcrübəsi / Əlavə Qeyd:</label>
-          <input type="text" id="edit-note">
+
+        <div id="edit-general-fields">
+          <div class="form-group">
+            <label>Qurum / Şirkət və ya Şəxs adı (Ad soyad):</label>
+            <input type="text" id="edit-person">
+          </div>
+          <div class="form-group">
+            <label>Vəzifə / Tələb olunan Vəzifə:</label>
+            <input type="text" id="edit-position">
+          </div>
+          <div class="form-group">
+            <label>Yükün növü / Model / Texnika Növü:</label>
+            <input type="text" id="edit-title">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Haradan / İş yeri Ünvanı:</label>
+              <input type="text" id="edit-from">
+            </div>
+            <div class="form-group">
+              <label>Haraya / Kateqoriya və Sənədlər:</label>
+              <input type="text" id="edit-to">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Çəki / Tutum:</label>
+              <input type="text" id="edit-weight">
+            </div>
+            <div class="form-group">
+              <label>Həcm / Tutum:</label>
+              <input type="text" id="edit-volume">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tarix:</label>
+              <input type="date" id="edit-date">
+            </div>
+            <div class="form-group">
+              <label>Əlaqə Nömrəsi:</label>
+              <input type="tel" id="edit-phone">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>İş təcrübəsi / Əlavə Qeyd:</label>
+            <input type="text" id="edit-note">
+          </div>
         </div>
+
         <div class="modal-actions">
           <button type="button" style="background:#64748b; color:#fff;" onclick="closeEditModal()">Ləğv et</button>
           <button type="submit" style="background:#0284c7; color:#fff;">💾 Yadda Saxla</button>
@@ -966,19 +1012,77 @@
         }
       }
 
+      const isDriver = item.type === 'SÜRÜCÜ ELANI' || item.type === 'SÜRÜCÜ VAKANSİYASI';
+      const isOperator = item.type === 'OPERATOR ELANI' || item.type === 'OPERATOR VAKANSİYASI';
+      const isHR = isDriver || isOperator;
+
       document.getElementById('edit-id').value = item.id;
-      document.getElementById('edit-person').value = item.person || '';
-      document.getElementById('edit-position').value = item.position || '';
-      document.getElementById('edit-title').value = item.title || '';
-      document.getElementById('edit-from').value = item.from || '';
-      document.getElementById('edit-to').value = item.to || item.categoryDoc || '';
-      document.getElementById('edit-weight').value = item.weight || '';
-      document.getElementById('edit-volume').value = item.volume || '';
-      document.getElementById('edit-date').value = item.date || '';
-      document.getElementById('edit-phone').value = item.realPhone || item.phone || '';
-      document.getElementById('edit-note').value = item.note || '';
+      document.getElementById('edit-type').value = item.type;
+
+      const hrBox = document.getElementById('edit-hr-fields');
+      const genBox = document.getElementById('edit-general-fields');
+      const modalTitle = document.getElementById('edit-modal-title');
+
+      if (isHR) {
+        hrBox.style.display = 'block';
+        genBox.style.display = 'none';
+
+        modalTitle.textContent = isDriver
+          ? '✏️ 👨‍✈️ Sürücü Elanını Redaktə Et'
+          : '✏️ ⚙️ Operator Elanını Redaktə Et';
+
+        document.getElementById('edit-hr-doc-label').textContent = '3. Vəsiqə Kateqoriyası və Sənədlər:';
+        document.getElementById('edit-hr-addr-label').textContent = '6. Sürücünün ünvanı rayon / şəhər:';
+
+        document.getElementById('edit-hr-person').value = item.person || '';
+        document.getElementById('edit-hr-position').value = item.position || '';
+        document.getElementById('edit-hr-doc').value = item.categoryDoc || item.to || '';
+        document.getElementById('edit-hr-note').value = item.note || '';
+        document.getElementById('edit-hr-title').value = item.title || '';
+        document.getElementById('edit-hr-from').value = item.from || '';
+        document.getElementById('edit-hr-phone').value = item.realPhone || item.phone || '';
+
+        document.querySelectorAll('#edit-general-fields input').forEach(el => el.required = false);
+        document.getElementById('edit-hr-person').required = true;
+        document.getElementById('edit-hr-title').required = true;
+        document.getElementById('edit-hr-from').required = true;
+        document.getElementById('edit-hr-phone').required = true;
+      } else {
+        hrBox.style.display = 'none';
+        genBox.style.display = 'block';
+        modalTitle.textContent = '✏️ Elanı Redaktə Et';
+
+        document.getElementById('edit-person').value = item.person || '';
+        document.getElementById('edit-position').value = item.position || '';
+        document.getElementById('edit-title').value = item.title || '';
+        document.getElementById('edit-from').value = item.from || '';
+        document.getElementById('edit-to').value = item.to || item.categoryDoc || '';
+        document.getElementById('edit-weight').value = item.weight || '';
+        document.getElementById('edit-volume').value = item.volume || '';
+        document.getElementById('edit-date').value = item.date || '';
+        document.getElementById('edit-phone').value = item.realPhone || item.phone || '';
+        document.getElementById('edit-note').value = item.note || '';
+
+        document.querySelectorAll('#edit-hr-fields input').forEach(el => el.required = false);
+        document.getElementById('edit-person').required = true;
+        document.getElementById('edit-title').required = true;
+        document.getElementById('edit-from').required = true;
+        document.getElementById('edit-phone').required = true;
+      }
 
       document.getElementById('editModal').classList.add('active');
+
+      setTimeout(() => {
+        const activeBox = isHR
+          ? document.getElementById('edit-hr-fields')
+          : document.getElementById('edit-general-fields');
+        const firstInput = activeBox?.querySelector('input:not([type="hidden"])');
+        if (firstInput) {
+          firstInput.removeAttribute('readonly');
+          firstInput.disabled = false;
+          firstInput.focus();
+        }
+      }, 120);
     }
 
     function closeEditModal() {
@@ -991,20 +1095,40 @@
       const existing = sampleData.find(x => String(x.id) === String(id));
       if (!existing) return;
 
-      const updated = {
-        ...existing,
-        person: document.getElementById('edit-person').value.trim(),
-        position: document.getElementById('edit-position').value.trim(),
-        title: document.getElementById('edit-title').value.trim(),
-        from: document.getElementById('edit-from').value.trim(),
-        to: document.getElementById('edit-to').value.trim(),
-        categoryDoc: document.getElementById('edit-to').value.trim(),
-        weight: document.getElementById('edit-weight').value.trim(),
-        volume: document.getElementById('edit-volume').value.trim(),
-        date: document.getElementById('edit-date').value,
-        realPhone: document.getElementById('edit-phone').value.trim(),
-        note: document.getElementById('edit-note').value.trim()
-      };
+      const isDriver = existing.type === 'SÜRÜCÜ ELANI' || existing.type === 'SÜRÜCÜ VAKANSİYASI';
+      const isOperator = existing.type === 'OPERATOR ELANI' || existing.type === 'OPERATOR VAKANSİYASI';
+      const isHR = isDriver || isOperator;
+
+      let updated;
+      if (isHR) {
+        const docVal = document.getElementById('edit-hr-doc').value.trim();
+        updated = {
+          ...existing,
+          person: document.getElementById('edit-hr-person').value.trim(),
+          position: document.getElementById('edit-hr-position').value.trim(),
+          categoryDoc: docVal,
+          to: docVal,
+          note: document.getElementById('edit-hr-note').value.trim(),
+          title: document.getElementById('edit-hr-title').value.trim(),
+          from: document.getElementById('edit-hr-from').value.trim(),
+          realPhone: document.getElementById('edit-hr-phone').value.trim()
+        };
+      } else {
+        updated = {
+          ...existing,
+          person: document.getElementById('edit-person').value.trim(),
+          position: document.getElementById('edit-position').value.trim(),
+          title: document.getElementById('edit-title').value.trim(),
+          from: document.getElementById('edit-from').value.trim(),
+          to: document.getElementById('edit-to').value.trim(),
+          categoryDoc: document.getElementById('edit-to').value.trim(),
+          weight: document.getElementById('edit-weight').value.trim(),
+          volume: document.getElementById('edit-volume').value.trim(),
+          date: document.getElementById('edit-date').value,
+          realPhone: document.getElementById('edit-phone').value.trim(),
+          note: document.getElementById('edit-note').value.trim()
+        };
+      }
 
       const ok = await syncToSupabase('update', updated);
       if (ok) closeEditModal();
