@@ -799,6 +799,20 @@
         .replace(/'/g, '&#39;');
     }
 
+    function normalizePhoneForWhatsApp(rawPhone) {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('994')) return digits;
+      if (digits.startsWith('0')) return '994' + digits.slice(1);
+      if (digits.length === 9) return '994' + digits;
+      return digits;
+    }
+
+    function normalizePhoneForTel(rawPhone) {
+      const waDigits = normalizePhoneForWhatsApp(rawPhone);
+      return waDigits ? '+' + waDigits : '';
+    }
+
     function estimateVolumeFromInputs() {
       const weightInput = document.getElementById('yuk-weight');
       const volumeInput = document.getElementById('yuk-volume');
@@ -1310,9 +1324,12 @@
 
       filtered.forEach(item => {
         const phoneDisplay = escapeHtml(isAdmin ? (item.realPhone || item.phone) : item.phone);
+        const ownerPhone = item.realPhone || item.phone || '';
+        const waDigits = normalizePhoneForWhatsApp(ownerPhone) || ADMIN_PHONE;
+        const telTarget = normalizePhoneForTel(ownerPhone) || ('+' + ADMIN_PHONE);
         const waText = encodeURIComponent(`Salam, "${item.title}" (${item.from}) elanı ilə bağlı müraciət etmək istəyirəm.`);
-        const waLink = `https://wa.me/${ADMIN_PHONE}?text=${waText}`;
-        const telLink = `tel:${ADMIN_PHONE}`;
+        const waLink = `https://wa.me/${waDigits}?text=${waText}`;
+        const telLink = `tel:${telTarget}`;
 
         const safeId = escapeHtml(item.id);
         const editBtn = `<button type="button" class="btn btn-orange" onclick="openEditModal('${safeId}')">✏️ Redaktə</button>`;
@@ -1422,8 +1439,19 @@
       }
 
       container.innerHTML = matches.map(({ y, m }) => {
-        const phoneDisplay = escapeHtml(isAdmin ? (m.realPhone || y.realPhone || m.phone) : (m.phone || y.phone));
-        const waText = encodeURIComponent(`Salam, "${y.title}" yükün növü və "${m.title}" maşını üzrə əlaqə saxlayıram.`);
+        const yPhoneRaw = y.realPhone || y.phone || '';
+        const mPhoneRaw = m.realPhone || m.phone || '';
+        const yPhoneDisplay = escapeHtml(isAdmin ? yPhoneRaw : (y.phone || yPhoneRaw));
+        const mPhoneDisplay = escapeHtml(isAdmin ? mPhoneRaw : (m.phone || mPhoneRaw));
+
+        const yWaDigits = normalizePhoneForWhatsApp(yPhoneRaw) || ADMIN_PHONE;
+        const mWaDigits = normalizePhoneForWhatsApp(mPhoneRaw) || ADMIN_PHONE;
+        const yTel = normalizePhoneForTel(yPhoneRaw) || ('+' + ADMIN_PHONE);
+        const mTel = normalizePhoneForTel(mPhoneRaw) || ('+' + ADMIN_PHONE);
+
+        const yWaText = encodeURIComponent(`Salam ${y.person || ''}, "${y.title}" yükünüz üçün "${m.title}" maşını uyğun gəlir.`);
+        const mWaText = encodeURIComponent(`Salam ${m.person || ''}, "${m.title}" maşınınız üçün "${y.title}" yükü uyğun gəlir.`);
+
         return `
           <div class="card">
             <div class="card-header">
@@ -1433,13 +1461,14 @@
             <div class="card-body">
               <div class="info-row">📍 <span class="label">Yük Marşrutu:</span> ${escapeHtml(y.from)} ➔ ${escapeHtml(y.to)}</div>
               <div class="info-row">🚛 <span class="label">Maşın Marşrutu:</span> ${escapeHtml(m.from)} ➔ ${escapeHtml(m.to)}</div>
-              <div class="info-row">📦 <span class="label">Yükün növü:</span> ${escapeHtml(y.title)} (${escapeHtml(y.person)})</div>
-              <div class="info-row">🚛 <span class="label">Maşın:</span> ${escapeHtml(m.title)} (${escapeHtml(m.person)})</div>
-              <div class="info-row">📞 <span class="label">Əlaqə:</span> <span class="phone-number">${phoneDisplay}</span></div>
+              <div class="info-row">📦 <span class="label">Yükün növü:</span> ${escapeHtml(y.title)} (${escapeHtml(y.person)}) | 📞 <span class="phone-number">${yPhoneDisplay}</span></div>
+              <div class="info-row">🚛 <span class="label">Maşın:</span> ${escapeHtml(m.title)} (${escapeHtml(m.person)}) | 📞 <span class="phone-number">${mPhoneDisplay}</span></div>
             </div>
             <div class="card-footer">
-              <a href="tel:${ADMIN_PHONE}" class="btn btn-blue">📞 Zəng Et</a>
-              <a href="https://wa.me/${ADMIN_PHONE}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-green">💬 WhatsApp</a>
+              <a href="tel:${yTel}" class="btn btn-blue">📞 Yük Sahibi</a>
+              <a href="https://wa.me/${yWaDigits}?text=${yWaText}" target="_blank" rel="noopener noreferrer" class="btn btn-green">💬 Yük WhatsApp</a>
+              <a href="tel:${mTel}" class="btn btn-blue">📞 Maşın Sahibi</a>
+              <a href="https://wa.me/${mWaDigits}?text=${mWaText}" target="_blank" rel="noopener noreferrer" class="btn btn-green">💬 Maşın WhatsApp</a>
             </div>
           </div>
         `;
