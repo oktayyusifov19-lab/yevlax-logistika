@@ -56,19 +56,26 @@
       display: flex; flex-direction: column; align-items: center; gap: 8px;
       background: var(--bg-color); padding: 10px 8px 6px 8px;
     }
-    .nav-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; width: 100%; }
+    .nav-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; width: 100%; max-width: 650px; }
     .nav-btn {
       background: #ffffff; color: #0f172a; border: none; padding: 9px 12px;
       min-height: 38px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer;
       transition: all 0.2s ease-in-out; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       box-shadow: 0 3px 5px rgba(0,0,0,0.3);
     }
+    .nav-btn.nav-wide {
+      width: 100%;
+      min-height: 42px;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
     .nav-btn.nav-esas { background: #334155; color: #fff; }
     .nav-btn.nav-logistics { background: #1e3a8a; color: #fff; }
     .nav-btn.nav-match { background: #253b80; color: #fff; }
     .nav-btn.nav-hr { background: #0d9488; color: #fff; }
     .nav-btn.nav-vacancy { background: #0f766e; color: #fff; }
-    .nav-btn.active { transform: scale(1.04); box-shadow: 0 0 10px rgba(255,255,255,0.6); border: 2px solid #fff; }
+    .nav-btn.nav-active-vac { background: #115e59; color: #fff; }
+    .nav-btn.active { transform: scale(1.03); box-shadow: 0 0 10px rgba(255,255,255,0.6); border: 2px solid #fff; }
     .nav-btn:hover { transform: translateY(-1px); }
 
     .red-alert-banner {
@@ -263,7 +270,8 @@
       <button type="button" class="nav-btn nav-hr" onclick="switchTab('driver-yerlesdir', this)">👨‍✈️ Sürücü Elanı et</button>
       <button type="button" class="nav-btn nav-hr" onclick="switchTab('operator-yerlesdir', this)">⚙️ Operator Elanı et</button>
       <button type="button" class="nav-btn nav-hr" onclick="switchTab('elanlar-kadr', this)">📋 Sürücü və Operator Elanları</button>
-      <button type="button" class="nav-btn nav-vacancy" onclick="switchTab('vakansiya-yerlesdir', this)">👷 İşçi Vakansiyaları</button>
+      <button type="button" class="nav-btn nav-vacancy" onclick="switchTab('vakansiya-yerlesdir', this)">👷 İşçi Vakansiyası Yerləşdir</button>
+      <button type="button" class="nav-btn nav-active-vac nav-wide" onclick="switchTab('aktiv-vakansiyalar', this)">📋 Aktiv Vakansiyalar</button>
     </div>
   </nav>
 
@@ -539,7 +547,7 @@
     </div>
 
     <div id="vakansiya-yerlesdir" class="tab-content">
-      <h2 class="form-title">👷 İşçi Vakansiyaları</h2>
+      <h2 class="form-title">👷 İşçi Vakansiyası Yerləşdir</h2>
       <p class="form-subtitle">Sürücü və ya operatora ehtiyacı olan qurum və şəxslər vakansiya yerləşdirsin</p>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
@@ -585,6 +593,18 @@
       </form>
       <h3 style="font-size:16px; font-weight:800; margin:15px 0 10px 0; color:#0f172a; text-align:center;">Aktiv Vakansiyalar</h3>
       <div id="elanlar-vakansiya-container"></div>
+    </div>
+
+    <div id="aktiv-vakansiyalar" class="tab-content">
+      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center; color:#0f766e;">📋 Aktiv Vakansiyalar</h2>
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">Diqqət!</div>
+        <div class="red-alert-text">
+          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
+        </div>
+        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+      </div>
+      <div id="aktiv-vakansiyalar-container"></div>
     </div>
 
     <div id="uygunluqlar-yuk" class="tab-content">
@@ -824,26 +844,6 @@
         return `Salam ${item.person || ''}, "${item.position || item.title}" vakansiyanızla bağlı müraciət edirəm.`;
       }
       return `Salam, "${item.title}" (${item.from}) elanı ilə bağlı müraciət etmək istəyirəm.`;
-    }
-
-    function getMatchingCandidatesForVacancy(vacancy) {
-      const candidates = sampleData.filter(
-        x => x.type === 'SÜRÜCÜ ELANI' || x.type === 'OPERATOR ELANI'
-      );
-      const vTitle = (vacancy.title || '').toLowerCase();
-      const vDoc = (vacancy.categoryDoc || vacancy.to || '').toLowerCase();
-      const vAddr = (vacancy.from || '').toLowerCase();
-
-      return candidates.filter(c => {
-        const cTitle = (c.title || '').toLowerCase();
-        const cDoc = (c.categoryDoc || c.to || '').toLowerCase();
-        const cAddr = (c.from || '').toLowerCase();
-        return (
-          (vTitle && cTitle && (cTitle.includes(vTitle) || vTitle.includes(cTitle))) ||
-          (vDoc && cDoc && (cDoc.includes(vDoc) || vDoc.includes(cDoc))) ||
-          (vAddr && cAddr && cAddr === vAddr)
-        );
-      }).slice(0, 3);
     }
 
     function estimateVolumeFromInputs() {
@@ -1285,7 +1285,8 @@
           'driver-yerlesdir': 5,
           'operator-yerlesdir': 6,
           'elanlar-kadr': 7,
-          'vakansiya-yerlesdir': 8
+          'vakansiya-yerlesdir': 8,
+          'aktiv-vakansiyalar': 9
         };
         if (tabMap[tabId] !== undefined) btnElement = navBtns[tabMap[tabId]];
       }
@@ -1335,12 +1336,13 @@
     document.getElementById('form-masin').addEventListener('submit', (e) => handleFormSubmit(e, 'MAŞIN ELANI', 'elanlar-yuk'));
     document.getElementById('form-driver').addEventListener('submit', (e) => handleFormSubmit(e, 'SÜRÜCÜ ELANI', 'elanlar-kadr'));
     document.getElementById('form-operator').addEventListener('submit', (e) => handleFormSubmit(e, 'OPERATOR ELANI', 'elanlar-kadr'));
-    document.getElementById('form-vakansiya').addEventListener('submit', (e) => handleFormSubmit(e, 'İŞÇİ VAKANSİYASI', 'vakansiya-yerlesdir'));
+    document.getElementById('form-vakansiya').addEventListener('submit', (e) => handleFormSubmit(e, 'İŞÇİ VAKANSİYASI', 'aktiv-vakansiyalar'));
 
     function renderAllViews() {
       renderElanlarSection('elanlar-yuk-container', ['YÜK ELANI', 'MAŞIN ELANI']);
       renderElanlarSection('elanlar-kadr-container', ['SÜRÜCÜ ELANI', 'OPERATOR ELANI', 'SÜRÜCÜ VAKANSİYASI', 'OPERATOR VAKANSİYASI']);
       renderElanlarSection('elanlar-vakansiya-container', ['İŞÇİ VAKANSİYASI']);
+      renderElanlarSection('aktiv-vakansiyalar-container', ['İŞÇİ VAKANSİYASI']);
       renderYukUygunluqlar();
     }
 
@@ -1420,22 +1422,6 @@
               ? 'Təcrübə və Qeyd:'
               : 'Qeyd:';
 
-        let candidateButtonsHtml = '';
-        if (isVacancy) {
-          const matched = getMatchingCandidatesForVacancy(item);
-          if (matched.length > 0) {
-            candidateButtonsHtml = matched.map(cand => {
-              const cPhone = cand.realPhone || cand.phone || '';
-              const cWaDigits = normalizePhoneForWhatsApp(cPhone) || ADMIN_PHONE;
-              const cMsg = encodeURIComponent(
-                `Salam ${cand.person || ''}, "${item.person}" vakansiyası (${item.title}) sizin elanınıza uyğun gəlir.`
-              );
-              const roleIcon = cand.type === 'OPERATOR ELANI' ? '⚙️' : '👨‍✈️';
-              return `<a href="https://wa.me/${cWaDigits}?text=${cMsg}" target="_blank" rel="noopener noreferrer" class="btn btn-green">${roleIcon} ${escapeHtml(cand.person || 'Namizəd')} WhatsApp</a>`;
-            }).join('');
-          }
-        }
-
         container.innerHTML += `
           <div class="card">
             <div class="card-header">
@@ -1458,7 +1444,6 @@
             <div class="card-footer">
               <a href="${telLink}" class="btn btn-blue">📞 Zəng Et</a>
               <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-green">💬 WhatsApp</a>
-              ${candidateButtonsHtml}
               ${editBtn}
               ${deleteBtn}
             </div>
