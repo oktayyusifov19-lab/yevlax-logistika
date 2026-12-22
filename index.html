@@ -73,6 +73,11 @@
     .nav-btn.nav-logistics { background: #1e3a8a; color: #fff; }
     .nav-btn.nav-match { background: #253b80; color: #fff; }
     .nav-btn.nav-hr { background: #0d9488; color: #fff; }
+    .nav-btn.nav-hr-combined {
+      background: linear-gradient(90deg, #0d9488 0%, #0f766e 52%, #b45309 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
     .nav-btn.nav-vacancy { background: #0f766e; color: #fff; }
     .nav-btn.nav-active-vac { background: #115e59; color: #fff; }
     .nav-btn.active { transform: scale(1.03); box-shadow: 0 0 10px rgba(255,255,255,0.6); border: 2px solid #fff; }
@@ -173,6 +178,13 @@
     .btn-driver-form { background: #0d9488; }
     .btn-operator-form { background: #b45309; }
 
+    .role-choice-stack { display: flex; flex-direction: column; gap: 10px; }
+    .role-choice-btn {
+      width: 100%; padding: 14px; min-height: 48px; border: none; border-radius: 10px;
+      font-size: 14px; font-weight: 800; color: #ffffff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
     .card {
       background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
       padding: 12px 13px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; margin-bottom: 12px;
@@ -267,8 +279,7 @@
       <button type="button" class="nav-btn nav-match" onclick="switchTab('uygunluqlar-yuk', this)">🤝 Yük və Maşın Uyğunluğu</button>
     </div>
     <div class="nav-row">
-      <button type="button" class="nav-btn nav-hr" onclick="switchTab('driver-yerlesdir', this)">👨‍✈️ Sürücü Elanı et</button>
-      <button type="button" class="nav-btn nav-hr" onclick="switchTab('operator-yerlesdir', this)">⚙️ Operator Elanı et</button>
+      <button type="button" class="nav-btn nav-hr-combined" onclick="openHrRoleModal(this)">👨‍✈️⚙️ İŞ AXTARAN SÜRÜCÜ VƏ OPERATORLAR</button>
       <button type="button" class="nav-btn nav-hr" onclick="switchTab('elanlar-kadr', this)">📋 Sürücü və Operator Elanları</button>
       <button type="button" class="nav-btn nav-vacancy" onclick="switchTab('vakansiya-yerlesdir', this)">👷 İşçi Vakansiyası Yerləşdir</button>
       <button type="button" class="nav-btn nav-active-vac nav-wide" onclick="switchTab('aktiv-vakansiyalar', this)">📋 Aktiv Vakansiyalar</button>
@@ -556,7 +567,7 @@
         </div>
         <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
       </div>
-      <form id="form-vakansiya" style="margin-bottom:20px;">
+      <form id="form-vakansiya">
         <div class="form-group">
           <label>Qurum / Şirkət və ya Şəxs adı:</label>
           <input type="text" name="person" placeholder="Məs: Yevlax Logistika MMC" required>
@@ -591,8 +602,6 @@
         </div>
         <button type="submit" class="submit-btn btn-green-form">👷 Vakansiyanı Paylaş</button>
       </form>
-      <h3 style="font-size:16px; font-weight:800; margin:15px 0 10px 0; color:#0f172a; text-align:center;">Aktiv Vakansiyalar</h3>
-      <div id="elanlar-vakansiya-container"></div>
     </div>
 
     <div id="aktiv-vakansiyalar" class="tab-content">
@@ -617,6 +626,22 @@
         <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
       </div>
       <div id="uygunluqlar-yuk-container"></div>
+    </div>
+  </div>
+
+  <div id="hrRoleModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <span class="modal-title">👨‍✈️⚙️ İş Axtaran Kadr Elanı</span>
+        <button type="button" class="modal-close" onclick="closeHrRoleModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:#475569; margin-bottom:12px; line-height:1.45;">
+        Hansı kateqoriya üzrə elan yerləşdirmək istədiyinizi seçin:
+      </p>
+      <div class="role-choice-stack">
+        <button type="button" class="role-choice-btn btn-driver-form" onclick="selectHrRole('driver-yerlesdir')">👨‍✈️ Sürücü Elanı et</button>
+        <button type="button" class="role-choice-btn btn-operator-form" onclick="selectHrRole('operator-yerlesdir')">⚙️ Operator Elanı et</button>
+      </div>
     </div>
   </div>
 
@@ -759,6 +784,7 @@
     const ADMIN_PHONE = "994557884406";
     let sampleData = [];
     let deferredInstallPrompt = null;
+    let lastHrTriggerBtn = null;
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -808,6 +834,20 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
       });
+    }
+
+    function openHrRoleModal(btnElement) {
+      lastHrTriggerBtn = btnElement || document.querySelector('.nav-hr-combined');
+      document.getElementById('hrRoleModal').classList.add('active');
+    }
+
+    function closeHrRoleModal() {
+      document.getElementById('hrRoleModal').classList.remove('active');
+    }
+
+    function selectHrRole(tabId) {
+      closeHrRoleModal();
+      switchTab(tabId, lastHrTriggerBtn);
     }
 
     function escapeHtml(str) {
@@ -1283,10 +1323,10 @@
           'elanlar-yuk': 3,
           'uygunluqlar-yuk': 4,
           'driver-yerlesdir': 5,
-          'operator-yerlesdir': 6,
-          'elanlar-kadr': 7,
-          'vakansiya-yerlesdir': 8,
-          'aktiv-vakansiyalar': 9
+          'operator-yerlesdir': 5,
+          'elanlar-kadr': 6,
+          'vakansiya-yerlesdir': 7,
+          'aktiv-vakansiyalar': 8
         };
         if (tabMap[tabId] !== undefined) btnElement = navBtns[tabMap[tabId]];
       }
@@ -1341,7 +1381,6 @@
     function renderAllViews() {
       renderElanlarSection('elanlar-yuk-container', ['YÜK ELANI', 'MAŞIN ELANI']);
       renderElanlarSection('elanlar-kadr-container', ['SÜRÜCÜ ELANI', 'OPERATOR ELANI', 'SÜRÜCÜ VAKANSİYASI', 'OPERATOR VAKANSİYASI']);
-      renderElanlarSection('elanlar-vakansiya-container', ['İŞÇİ VAKANSİYASI']);
       renderElanlarSection('aktiv-vakansiyalar-container', ['İŞÇİ VAKANSİYASI']);
       renderYukUygunluqlar();
     }
