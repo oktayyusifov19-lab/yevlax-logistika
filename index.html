@@ -10,11 +10,11 @@
   <title>YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</title>
 
   <link rel="canonical" href="https://yevlax-logistika.vercel.app/">
-  <link rel="icon" type="image/jpeg" sizes="192x192" href="https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=505">
-  <link rel="shortcut icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=505">
-  <link rel="apple-touch-icon" sizes="192x192" href="https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=505">
-  <link rel="apple-touch-icon-precomposed" sizes="192x192" href="https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=505">
-  <link rel="manifest" href="https://yevlax-logistika.vercel.app/manifest.json?v=505">
+  <link id="fav-icon" rel="icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=506">
+  <link id="fav-shortcut" rel="shortcut icon" type="image/jpeg" href="https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=506">
+  <link id="fav-apple" rel="apple-touch-icon" href="https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=506">
+  <link id="fav-apple-pre" rel="apple-touch-icon-precomposed" href="https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=506">
+  <link rel="manifest" href="https://yevlax-logistika.vercel.app/manifest.json?v=506">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -36,7 +36,7 @@
     header {
       position: relative;
       text-align: center;
-      background: #000;
+      background: linear-gradient(135deg, #0b1329 0%, #1e3a8a 100%);
       width: 100%;
       height: 26vh;
       min-height: 145px;
@@ -46,11 +46,32 @@
       align-items: center;
       justify-content: center;
     }
-    .banner-img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; }
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      position: relative;
+      z-index: 2;
+    }
+    .banner-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      color: #ffffff;
+      z-index: 1;
+    }
+    .banner-fallback.active { display: flex; }
+    .banner-fallback-title { font-size: 18px; font-weight: 900; letter-spacing: 0.5px; }
+    .banner-fallback-sub { font-size: 12px; color: #fde047; font-weight: 700; }
     .admin-status {
       position: absolute; top: 10px; right: 12px; background: var(--accent-orange); color: #fff;
       padding: 7px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.5); z-index: 10; user-select: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5); z-index: 20; user-select: none;
     }
     nav {
       display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -276,7 +297,18 @@
 </head>
 <body>
   <header>
-    <img src="logo_v3_2.jpeg?v=505" alt="YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ" class="banner-img">
+    <img
+      id="headerBannerImg"
+      src="banner.jpg"
+      data-fallback="logo_v3_2.jpeg?v=506"
+      alt="YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ"
+      class="banner-img"
+      onerror="handleBannerError(this)"
+    >
+    <div id="bannerFallback" class="banner-fallback">
+      <div class="banner-fallback-title">YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</div>
+      <div class="banner-fallback-sub">100% PULSUZ VƏ KOMİSSİYASIZ XİDMƏT</div>
+    </div>
     <div id="admin-status-btn" class="admin-status" onclick="toggleAdmin()">🔒 Admin Girişi</div>
   </header>
 
@@ -801,6 +833,34 @@
     let deferredInstallPrompt = null;
     let lastHrTriggerBtn = null;
 
+    function handleBannerError(imgEl) {
+      if (!imgEl.dataset.fallbackStep) {
+        imgEl.dataset.fallbackStep = '1';
+        imgEl.src = imgEl.dataset.fallback || 'logo_v3_2.jpeg?v=506';
+        return;
+      }
+      imgEl.style.display = 'none';
+      const fb = document.getElementById('bannerFallback');
+      if (fb) fb.classList.add('active');
+    }
+
+    (function ensureFallbackFavicon() {
+      const svgIcon = 'data:image/svg+xml,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+        '<circle cx="32" cy="32" r="30" fill="#0b1329" stroke="#f59e0b" stroke-width="4"/>' +
+        '<text x="32" y="42" text-anchor="middle" font-size="28" font-weight="900" fill="#ffffff" font-family="Arial">Y</text>' +
+        '</svg>'
+      );
+      const probe = new Image();
+      probe.onerror = () => {
+        ['fav-icon', 'fav-shortcut', 'fav-apple', 'fav-apple-pre'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = svgIcon;
+        });
+      };
+      probe.src = 'https://yevlax-logistika.vercel.app/logo_v3_2.jpeg?v=506';
+    })();
+
     function computeExpiresAtMs(createdAtMs) {
       const baseMs = Number.isFinite(createdAtMs) && createdAtMs > 0 ? createdAtMs : Date.now();
       const azDate = new Date(baseMs + AZ_OFFSET_MS);
@@ -832,7 +892,7 @@
 
     async function handleInstallClick() {
       const guideBox = document.getElementById('installGuideBox');
-      const appUrl = 'https://yevlax-logistika.vercel.app/?v=505';
+      const appUrl = 'https://yevlax-logistika.vercel.app/?v=506';
 
       if (deferredInstallPrompt) {
         try {
@@ -849,7 +909,7 @@
       const isAndroid = /Android/i.test(ua);
 
       if (isAndroid && !/Chrome\//i.test(ua)) {
-        window.location.href = `intent://yevlax-logistika.vercel.app/?v=505#Intent;scheme=https;package=com.android.chrome;end`;
+        window.location.href = `intent://yevlax-logistika.vercel.app/?v=506#Intent;scheme=https;package=com.android.chrome;end`;
         return;
       }
 
@@ -869,7 +929,7 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=505').catch(() => {});
+        navigator.serviceWorker.register('/sw.js?v=506').catch(() => {});
       });
     }
 
