@@ -10,12 +10,12 @@
   <title>YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</title>
 
   <link rel="canonical" href="https://yevlax-logistika.vercel.app/">
-  <link id="fav-icon" rel="icon" type="image/jpeg" sizes="512x512" href="/logo_v3_7.jpeg?v=513">
-  <link id="fav-icon-192" rel="icon" type="image/jpeg" sizes="192x192" href="/logo_v3_7.jpeg?v=513">
-  <link id="fav-shortcut" rel="shortcut icon" type="image/jpeg" href="/logo_v3_7.jpeg?v=513">
-  <link id="fav-apple" rel="apple-touch-icon" href="/logo_v3_7.jpeg?v=513">
-  <link id="fav-apple-pre" rel="apple-touch-icon-precomposed" href="/logo_v3_7.jpeg?v=513">
-  <link id="inline-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Yevlax%20Onlayn%20Logistika%20v%C9%99%20Kadr%20M%C9%99rk%C9%99zi%22%2C%22short_name%22%3A%22Yevlax%20Logistika%22%2C%22start_url%22%3A%22%2F%3Fv%3D513%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1329%22%2C%22theme_color%22%3A%22%230b1329%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22%2Flogo_v3_7.jpeg%3Fv%3D513%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%2C%7B%22src%22%3A%22%2Flogo_v3_7.jpeg%3Fv%3D513%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D">
+  <link id="fav-icon" rel="icon" type="image/jpeg" sizes="512x512" href="/logo_v3_7.jpeg?v=515">
+  <link id="fav-icon-192" rel="icon" type="image/jpeg" sizes="192x192" href="/logo_v3_7.jpeg?v=515">
+  <link id="fav-shortcut" rel="shortcut icon" type="image/jpeg" href="/logo_v3_7.jpeg?v=515">
+  <link id="fav-apple" rel="apple-touch-icon" href="/logo_v3_7.jpeg?v=515">
+  <link id="fav-apple-pre" rel="apple-touch-icon-precomposed" href="/logo_v3_7.jpeg?v=515">
+  <link id="inline-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Yevlax%20Onlayn%20Logistika%20v%C9%99%20Kadr%20M%C9%99rk%C9%99zi%22%2C%22short_name%22%3A%22Yevlax%20Logistika%22%2C%22start_url%22%3A%22%2F%3Fv%3D515%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1329%22%2C%22theme_color%22%3A%22%230b1329%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22%2Flogo_v3_7.jpeg%3Fv%3D515%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%2C%7B%22src%22%3A%22%2Flogo_v3_7.jpeg%3Fv%3D515%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -300,7 +300,7 @@
   <header>
     <img
       id="headerBannerImg"
-      src="banner.jpg"
+      src="/banner.jpg?v=515"
       alt="YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ"
       class="banner-img"
       onerror="handleBannerError(this)"
@@ -840,16 +840,11 @@
     }
 
     (function syncPlatformFavicon() {
-      function setFavicons(url) {
-        ['fav-icon', 'fav-icon-192', 'fav-shortcut', 'fav-apple', 'fav-apple-pre'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.href = url;
-        });
-      }
-      const probe = new Image();
-      probe.onload = () => setFavicons('/logo_v3_7.jpeg?v=513');
-      probe.onerror = () => setFavicons('/banner.jpg?v=513');
-      probe.src = '/logo_v3_7.jpeg?v=513';
+      const logoUrl = '/logo_v3_7.jpeg?v=515';
+      ['fav-icon', 'fav-icon-192', 'fav-shortcut', 'fav-apple', 'fav-apple-pre'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = logoUrl;
+      });
     })();
 
     function computeExpiresAtMs(createdAtMs) {
@@ -883,7 +878,7 @@
 
     async function handleInstallClick() {
       const guideBox = document.getElementById('installGuideBox');
-      const appUrl = 'https://yevlax-logistika.vercel.app/?v=513';
+      const appUrl = 'https://yevlax-logistika.vercel.app/?v=515';
 
       if (deferredInstallPrompt) {
         try {
@@ -900,7 +895,7 @@
       const isAndroid = /Android/i.test(ua);
 
       if (isAndroid && !/Chrome\//i.test(ua)) {
-        window.location.href = `intent://yevlax-logistika.vercel.app/?v=513#Intent;scheme=https;package=com.android.chrome;end`;
+        window.location.href = `intent://yevlax-logistika.vercel.app/?v=515#Intent;scheme=https;package=com.android.chrome;end`;
         return;
       }
 
