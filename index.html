@@ -10,12 +10,12 @@
   <title>YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</title>
 
   <link rel="canonical" href="https://yevlax-logistika.vercel.app/">
-  <link id="fav-icon" rel="icon" type="image/jpeg" sizes="512x512" href="/logo_v3.jpeg?v=520">
-  <link id="fav-icon-192" rel="icon" type="image/jpeg" sizes="192x192" href="/logo_v3.jpeg?v=520">
-  <link id="fav-shortcut" rel="shortcut icon" type="image/jpeg" href="/logo_v3.jpeg?v=520">
-  <link id="fav-apple" rel="apple-touch-icon" href="/logo_v3.jpeg?v=520">
-  <link id="fav-apple-pre" rel="apple-touch-icon-precomposed" href="/logo_v3.jpeg?v=520">
-  <link id="inline-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Yevlax%20Onlayn%20Logistika%20v%C9%99%20Kadr%20M%C9%99rk%C9%99zi%22%2C%22short_name%22%3A%22Yevlax%20Logistika%22%2C%22start_url%22%3A%22%2F%3Fv%3D520%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1329%22%2C%22theme_color%22%3A%22%230b1329%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22%2Flogo_v3.jpeg%3Fv%3D520%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%2C%7B%22src%22%3A%22%2Flogo_v3.jpeg%3Fv%3D520%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D">
+  <link id="fav-icon" rel="icon" type="image/jpeg" sizes="512x512" href="/logo_v3_6.jpeg?v=521">
+  <link id="fav-icon-192" rel="icon" type="image/jpeg" sizes="192x192" href="/logo_v3_6.jpeg?v=521">
+  <link id="fav-shortcut" rel="shortcut icon" type="image/jpeg" href="/logo_v3_6.jpeg?v=521">
+  <link id="fav-apple" rel="apple-touch-icon" href="/logo_v3_6.jpeg?v=521">
+  <link id="fav-apple-pre" rel="apple-touch-icon-precomposed" href="/logo_v3_6.jpeg?v=521">
+  <link id="inline-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Yevlax%20Onlayn%20Logistika%20v%C9%99%20Kadr%20M%C9%99rk%C9%99zi%22%2C%22short_name%22%3A%22Yevlax%20Logistika%22%2C%22start_url%22%3A%22%2F%3Fv%3D521%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1329%22%2C%22theme_color%22%3A%22%230b1329%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22%2Flogo_v3_6.jpeg%3Fv%3D521%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%2C%7B%22src%22%3A%22%2Flogo_v3_6.jpeg%3Fv%3D521%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -76,7 +76,7 @@
     }
     nav {
       display: flex; flex-direction: column; align-items: center; gap: 8px;
-      background: var(--bg-color); padding: 10px 8px 6px 8px;
+      background: var(--bg-color); padding: 10px 8px 12px 8px;
     }
     .nav-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; width: 100%; max-width: 650px; }
     .nav-row-split {
@@ -116,39 +116,27 @@
 
     .red-alert-banner {
       max-width: 650px;
-      margin: 6px auto 12px auto;
-      padding: 12px 14px;
+      margin: 6px auto 14px auto;
+      padding: 11px 14px;
       border-radius: 12px;
       background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b91c1c 100%);
       color: #ffffff;
       border: 2px solid #fecaca;
-      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
       line-height: 1.45;
       text-align: center;
-    }
-    .red-alert-banner-nav {
-      margin: 4px auto 12px auto;
-      width: calc(100% - 20px);
     }
     .red-alert-title {
       font-size: 13.5px;
       font-weight: 900;
       letter-spacing: 0.4px;
       color: #fef08a;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .red-alert-text {
       font-size: 12.5px;
       font-weight: 700;
       color: #ffffff;
-    }
-    .red-alert-resp {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(254, 202, 202, 0.65);
-      font-size: 12px;
-      font-weight: 800;
-      color: #fde047;
     }
 
     .container { max-width: 650px; margin: 0 auto 30px auto; padding: 0 10px; }
@@ -285,7 +273,7 @@
     @media (max-width: 600px) {
       header { height: 21vh; min-height: 130px; }
       .admin-status { font-size: 11px; padding: 6px 10px; }
-      nav { padding: 8px 6px 4px 6px; gap: 6px; }
+      nav { padding: 8px 6px 10px 6px; gap: 6px; }
       .nav-btn { padding: 8px 10px; font-size: 11.5px; }
       .form-row { flex-direction: column; gap: 0; }
       .card-footer { width: 100%; }
@@ -300,7 +288,7 @@
   <header>
     <img
       id="headerBannerImg"
-      src="/banner.jpg?v=520"
+      src="/banner.jpg?v=521"
       alt="YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ"
       class="banner-img"
       onerror="handleBannerError(this)"
@@ -332,16 +320,13 @@
     </div>
   </nav>
 
-  <div class="red-alert-banner red-alert-banner-nav" role="alert">
-    <div class="red-alert-title">Diqqət!</div>
-    <div class="red-alert-text">
-      Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-    </div>
-    <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
-  </div>
-
   <div class="container">
     <div id="esas" class="tab-content active">
+      <div class="red-alert-banner" role="alert">
+        <div class="red-alert-title">Diqqət!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
+      </div>
+
       <h2 class="main-title">YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</h2>
       <div class="sub-title">100% PULSUZ VƏ KOMİSSİYASIZ XİDMƏT! (0 AZN KOMİSSİYA)</div>
 
@@ -360,27 +345,16 @@
           <h4 style="margin:0 0 4px 0; font-size:14px;">YÜK, TEXNİKA VƏ KADR MƏRKƏZİ BİR ARADA!</h4>
           <p style="margin:0; color:#f59e0b; font-weight:bold; font-size:12px;">SİZİN İŞİNİZ, BİZİM MƏSULİYYƏTİMİZ!</p>
         </div>
-
-        <div class="red-alert-banner" role="alert">
-          <div class="red-alert-title">Diqqət!</div>
-          <div class="red-alert-text">
-            Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-          </div>
-          <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
-        </div>
       </div>
     </div>
 
     <div id="yuk-yerlesdir" class="tab-content">
-      <h2 class="form-title">📦 Yükünü Elan et</h2>
-      <p class="form-subtitle">Yükünüz haqqında məlumatları daxil edərək uyğun maşın tapın</p>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 class="form-title">📦 Yükünü Elan et</h2>
+      <p class="form-subtitle">Yükünüz haqqında məlumatları daxil edərək uyğun maşın tapın</p>
       <form id="form-yuk">
         <div class="form-group">
           <label>Ad soyad:</label>
@@ -429,15 +403,12 @@
     </div>
 
     <div id="masin-yerlesdir" class="tab-content">
-      <h2 class="form-title">🚛 Maşınını Elan et</h2>
-      <p class="form-subtitle">Nəqliyyat vasitəniz haqqında məlumatları daxil edərək uyğun yük tapın</p>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 class="form-title">🚛 Maşınını Elan et</h2>
+      <p class="form-subtitle">Nəqliyyat vasitəniz haqqında məlumatları daxil edərək uyğun yük tapın</p>
       <form id="form-masin">
         <div class="form-group">
           <label>Ad soyad:</label>
@@ -486,15 +457,12 @@
     </div>
 
     <div id="driver-yerlesdir" class="tab-content">
-      <h2 class="form-title">👨‍✈️ Sürücü Elanı et</h2>
-      <p class="form-subtitle">Özünüz haqqında məlumatları daxil edərək iş tapın</p>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 class="form-title">👨‍✈️ Sürücü Elanı et</h2>
+      <p class="form-subtitle">Özünüz haqqında məlumatları daxil edərək iş tapın</p>
       <form id="form-driver">
         <div class="form-group">
           <label>Ad soyad:</label>
@@ -533,15 +501,12 @@
     </div>
 
     <div id="operator-yerlesdir" class="tab-content">
-      <h2 class="form-title">⚙️ Operator Elanı et</h2>
-      <p class="form-subtitle">Özünüz haqqında məlumatları daxil edərək iş tapın</p>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 class="form-title">⚙️ Operator Elanı et</h2>
+      <p class="form-subtitle">Özünüz haqqında məlumatları daxil edərək iş tapın</p>
       <form id="form-operator">
         <div class="form-group">
           <label>Ad soyad:</label>
@@ -580,39 +545,30 @@
     </div>
 
     <div id="elanlar-yuk" class="tab-content">
-      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center;">📋 Yük və Maşın Elanları</h2>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center;">📋 Yük və Maşın Elanları</h2>
       <div id="elanlar-yuk-container"></div>
     </div>
 
     <div id="elanlar-kadr" class="tab-content">
-      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center; color:#0d9488;">📋 Sürücü və Operator Elanları</h2>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center; color:#0d9488;">📋 Sürücü və Operator Elanları</h2>
       <div id="elanlar-kadr-container"></div>
     </div>
 
     <div id="vakansiya-yerlesdir" class="tab-content">
-      <h2 class="form-title">👷 İşçi Vakansiyası Yerləşdir</h2>
-      <p class="form-subtitle">Sürücü və ya operatora ehtiyacı olan qurum və şəxslər vakansiya yerləşdirsin</p>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 class="form-title">👷 İşçi Vakansiyası Yerləşdir</h2>
+      <p class="form-subtitle">Sürücü və ya operatora ehtiyacı olan qurum və şəxslər vakansiya yerləşdirsin</p>
       <form id="form-vakansiya">
         <div class="form-group">
           <label>Qurum / Şirkət və ya Şəxs adı:</label>
@@ -651,26 +607,20 @@
     </div>
 
     <div id="aktiv-vakansiyalar" class="tab-content">
-      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center; color:#0f766e;">📋 Aktiv Vakansiyalar</h2>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 style="font-size:18px; font-weight:800; margin-top:0; margin-bottom:12px; text-align:center; color:#0f766e;">📋 Aktiv Vakansiyalar</h2>
       <div id="aktiv-vakansiyalar-container"></div>
     </div>
 
     <div id="uygunluqlar-yuk" class="tab-content">
-      <h2 style="text-align:center; font-size:18px; margin-bottom:12px; color:#1e3a8a;">🤝 Yük və Maşın Uyğunluğu</h2>
       <div class="red-alert-banner" role="alert">
         <div class="red-alert-title">Diqqət!</div>
-        <div class="red-alert-text">
-          Dələduz hallarının qurbanı olmayın. Sizi İşə düzəltmək adı ilə və ya Hər hansı məqsədlə sizdən pul tələb edilərsə, Heç kimin kartına pul göndərməyin. Sizə qarşı yönəldilmiş bu cür tələb və təklifləri dərhal rədd edin. Bir sözlə, dələduzların toruna düşməyin.
-        </div>
-        <div class="red-alert-resp">Dələduzluq hallarına görə Admin məsuliyyət daşımır!</div>
+        <div class="red-alert-text">Heç bir halda kart hesabına ödəniş etməyin. Dələduzluq hallarına görə rəhbərlik məsuliyyət daşımır.</div>
       </div>
+      <h2 style="text-align:center; font-size:18px; margin-bottom:12px; color:#1e3a8a;">🤝 Yük və Maşın Uyğunluğu</h2>
       <div id="uygunluqlar-yuk-container"></div>
     </div>
   </div>
@@ -840,7 +790,7 @@
     }
 
     (function syncPlatformFavicon() {
-      const logoUrl = '/logo_v3.jpeg?v=520';
+      const logoUrl = '/logo_v3_6.jpeg?v=521';
       ['fav-icon', 'fav-icon-192', 'fav-shortcut', 'fav-apple', 'fav-apple-pre'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = logoUrl;
@@ -878,7 +828,7 @@
 
     async function handleInstallClick() {
       const guideBox = document.getElementById('installGuideBox');
-      const appUrl = 'https://yevlax-logistika.vercel.app/?v=520';
+      const appUrl = 'https://yevlax-logistika.vercel.app/?v=521';
 
       if (deferredInstallPrompt) {
         try {
@@ -895,7 +845,7 @@
       const isAndroid = /Android/i.test(ua);
 
       if (isAndroid && !/Chrome\//i.test(ua)) {
-        window.location.href = `intent://yevlax-logistika.vercel.app/?v=520#Intent;scheme=https;package=com.android.chrome;end`;
+        window.location.href = `intent://yevlax-logistika.vercel.app/?v=521#Intent;scheme=https;package=com.android.chrome;end`;
         return;
       }
 
