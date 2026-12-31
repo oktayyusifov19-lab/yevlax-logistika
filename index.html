@@ -10,12 +10,12 @@
   <title>YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ</title>
 
   <link rel="canonical" href="https://yevlax-logistika.vercel.app/">
-  <link id="fav-icon" rel="icon" type="image/jpeg" sizes="512x512" href="/logo_v3_3.jpeg?v=522">
-  <link id="fav-icon-192" rel="icon" type="image/jpeg" sizes="192x192" href="/logo_v3_3.jpeg?v=522">
-  <link id="fav-shortcut" rel="shortcut icon" type="image/jpeg" href="/logo_v3_3.jpeg?v=522">
-  <link id="fav-apple" rel="apple-touch-icon" href="/logo_v3_3.jpeg?v=522">
-  <link id="fav-apple-pre" rel="apple-touch-icon-precomposed" href="/logo_v3_3.jpeg?v=522">
-  <link id="inline-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Yevlax%20Onlayn%20Logistika%20v%C9%99%20Kadr%20M%C9%99rk%C9%99zi%22%2C%22short_name%22%3A%22Yevlax%20Logistika%22%2C%22start_url%22%3A%22%2F%3Fv%3D522%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1329%22%2C%22theme_color%22%3A%22%230b1329%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22%2Flogo_v3_3.jpeg%3Fv%3D522%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%2C%7B%22src%22%3A%22%2Flogo_v3_3.jpeg%3Fv%3D522%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D">
+  <link id="fav-icon" rel="icon" type="image/jpeg" sizes="512x512" href="/logo_v3_4.jpeg?v=523">
+  <link id="fav-icon-192" rel="icon" type="image/jpeg" sizes="192x192" href="/logo_v3_4.jpeg?v=523">
+  <link id="fav-shortcut" rel="shortcut icon" type="image/jpeg" href="/logo_v3_4.jpeg?v=523">
+  <link id="fav-apple" rel="apple-touch-icon" href="/logo_v3_4.jpeg?v=523">
+  <link id="fav-apple-pre" rel="apple-touch-icon-precomposed" href="/logo_v3_4.jpeg?v=523">
+  <link id="inline-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Yevlax%20Onlayn%20Logistika%20v%C9%99%20Kadr%20M%C9%99rk%C9%99zi%22%2C%22short_name%22%3A%22Yevlax%20Logistika%22%2C%22start_url%22%3A%22%2F%3Fv%3D523%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1329%22%2C%22theme_color%22%3A%22%230b1329%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22%2Flogo_v3_4.jpeg%3Fv%3D523%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%2C%7B%22src%22%3A%22%2Flogo_v3_4.jpeg%3Fv%3D523%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -288,7 +288,7 @@
   <header>
     <img
       id="headerBannerImg"
-      src="/banner.jpg?v=522"
+      src="/banner.jpg?v=523"
       alt="YEVLAX ONLAYN LOGİSTİKA VƏ KADR MƏRKƏZİ"
       class="banner-img"
       onerror="handleBannerError(this)"
@@ -790,35 +790,25 @@
     }
 
     (function syncPlatformFavicon() {
-      const primaryLogo = '/logo_v3_3.jpeg?v=522';
-      const fallbackSvg = 'data:image/svg+xml,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-        '<rect width="64" height="64" rx="14" fill="#0b1329"/>' +
-        '<path d="M12 40h40l-4-14H16l-4 14z" fill="#ff5722"/>' +
-        '<circle cx="22" cy="44" r="5" fill="#fde047"/>' +
-        '<circle cx="42" cy="44" r="5" fill="#fde047"/>' +
-        '<text x="32" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#ffffff">YL</text>' +
-        '</svg>'
-      );
-
+      const STICKER_VERSION = '523';
+      const stickerLogo = `/logo_v3_4.jpeg?v=${STICKER_VERSION}`;
       const linkIds = ['fav-icon', 'fav-icon-192', 'fav-shortcut', 'fav-apple', 'fav-apple-pre'];
 
-      function applyHref(href) {
+      function applyStickerHref(href) {
         linkIds.forEach(id => {
           const el = document.getElementById(id);
           if (el) {
-            el.type = href.startsWith('data:image/svg+xml') ? 'image/svg+xml' : 'image/jpeg';
+            el.type = 'image/jpeg';
             el.href = href;
           }
         });
       }
 
-      applyHref(primaryLogo);
-
-      const probe = new Image();
-      probe.onload = () => applyHref(primaryLogo);
-      probe.onerror = () => applyHref(fallbackSvg);
-      probe.src = primaryLogo;
+      applyStickerHref(stickerLogo);
+      window.addEventListener('pageshow', () => applyStickerHref(stickerLogo));
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) applyStickerHref(stickerLogo);
+      });
     })();
 
     function computeExpiresAtMs(createdAtMs) {
@@ -852,7 +842,7 @@
 
     async function handleInstallClick() {
       const guideBox = document.getElementById('installGuideBox');
-      const appUrl = 'https://yevlax-logistika.vercel.app/?v=522';
+      const appUrl = 'https://yevlax-logistika.vercel.app/?v=523';
 
       if (deferredInstallPrompt) {
         try {
@@ -869,7 +859,7 @@
       const isAndroid = /Android/i.test(ua);
 
       if (isAndroid && !/Chrome\//i.test(ua)) {
-        window.location.href = `intent://yevlax-logistika.vercel.app/?v=522#Intent;scheme=https;package=com.android.chrome;end`;
+        window.location.href = `intent://yevlax-logistika.vercel.app/?v=523#Intent;scheme=https;package=com.android.chrome;end`;
         return;
       }
 
